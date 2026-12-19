@@ -1,0 +1,1211 @@
+\clearpage
+\appendix
+\phantomsection
+\addcontentsline{toc}{section}{Companion notes}
+\begin{center}
+{\Large\color{ink}\bfseries Companion notes}\\[4pt]
+{\large Other proofs, equality cases and restricted inputs}
+\end{center}
+
+These notes use the notation and numbering of the article. The
+main theorem is already proved. Each section below asks a separate
+question.
+\begin{itemize}
+\item Section~\ref{background} separates the scalar norm bound from
+the finite-dimensional obstruction to equality.
+\item Section~\ref{frontier} gives a second, less sharp uniform gap
+that does not require the exact optimizer at eleven.
+\item Section~\ref{scalar} identifies all scalar optimizers and derives
+a vector analogue.
+\item Sections~\ref{tracecase} and~\ref{mixsec} investigate the level-five
+comparison under restrictions on the input.
+\item Section~\ref{cut} analyzes a general last block row and column
+and then optimizes the two coefficients for the specified projections.
+\item Section~\ref{audit} gives the correspondence with the formal proofs.
+\end{itemize}
+The symbols used for auxiliary matrices, parameters and errors are
+local to each section. All traces remain unnormalized.
+
+\section{Scalar comparison and related approximation problems}\label{background}
+For this section write $X=D+O$ with $X$ Hermitian, $D=EX$ and
+$EO=0$ as in Lemma~\ref{strict}.
+\paragraph{What a scalar reduction gives.}
+The non-strict bound also follows from Hein\"avaara's embedding
+\cite[Corollary 1.5]{Hei}. For Hermitian $D,O$ as above represent the
+real span of $D,O$ in $L_4$ by real functions $d,o$. Comparing the
+coefficient of $t$ in $\|d+to\|_4^4=\tr((D+tO)^4)$ gives
+$\int d^3o=0$. Expanding both sides then gives
+\[
+ \tfrac12\big[(1+s)\|o+d\|_4^4+(1-s)\|o-d\|_4^4\big]
+ =\int (o^2-d^2+2sod)^2,\qquad s=\sqrt2 .
+\]
+Indeed the difference of the integrands is $8sod^3$.
+Lean checks the pointwise calculation and the integral identity.
+In fact polarization at $t=\pm1,\pm2$ expresses $48od^3$ as
+$8[(d+o)^4-(d-o)^4]-[(d+2o)^4-(d-2o)^4]$. Thus the mixed term
+is integrable and its integral vanishes by the trace identity.
+Equality is possible for functions. Take $d=1$ and let $o$ have
+values $-\sqrt2\pm\sqrt3$, giving the smaller value probability
+$(\sqrt3-\sqrt2)/(2\sqrt3)$ so that its mean is zero.
+The embedding alone does not impose the integer multiplicities
+used in Lemma~\ref{strict}. For a related geometric viewpoint,
+$t\mapsto\|D+tO\|_4$ is minimized at zero by convexity and the
+vanishing derivative of its fourth power. Thus $D$ is Birkhoff
+orthogonal to $O$. Reflections along such directions are studied
+in \cite[Section 5]{BMT}.
+
+\paragraph{A direct finite representation.}
+Here is a self-contained alternative for the pair in this section.
+Put $a=\tr D^4$, $e=\tr O^4$, $f=\tr(O^2D^2)$, $g=\tr(ODOD)$,
+$b=(2f+g)/3$ and $c=\tr(O^3D)$. Cyclicity and $\tr(OD^3)=0$ give
+\[
+  \tr(xD+yO)^4=ax^4+6bx^2y^2+4cxy^3+ey^4 .
+\]
+The two squared Hilbert--Schmidt norms of $OD\pm DO$ are
+$2(f\pm g)$. In particular $f\ge b\ge(f+g)/2\ge0$. For $s\ge0$
+and $t\in\mathbb R$, expand
+$\HS{O^2-sD^2-t(OD+DO)/2}^2\ge0$ and use these inequalities to get
+\[
+  e+as^2+bt^2-2bs-2ct\ge0.
+\]
+If $b=0$, varying $t$ gives $c=0$, so two pure fourth powers suffice.
+Otherwise $a>0$ by varying $s$. Substituting $s=b/a$, $t=c/b$
+gives $h=e-b^2/a-c^2/b\ge0$.
+
+Let $r>0>u$ be the two roots of $z^2=(c/b)z+b/a$.
+Give them masses $w=-au/(r-u)$ and $v=ar/(r-u)$.
+Their zeroth and first moments are $a,0$. The root equation gives the
+next three moments $b,c,c^2/b+b^2/a$. Hence
+\[
+ \tr(xD+yO)^4=w(x+ry)^4+v(x+uy)^4+hy^4 .
+\]
+This realizes the required fourth powers on at most three atoms.
+In the notation of \texttt{matrixAtoms}, $P=D$ and $A=O$.
+
+\paragraph{Comparison with dimension bounds for correlations.}
+The realization of $6+2\sqrt6$ as a sum of twelve projections in
+a hyperfinite factor is discussed in \cite[Theorem 7.3]{PR}.
+An irrational scalar sum of projections also obstructs
+finite-dimensional realization in quantum correlation problems
+\cite{DPP,MR}. In particular, Musat and R{\o}rdam
+\cite[Theorem 4.1]{MR} study a finite factorization problem for
+Schur multipliers. The dimension there measures the auxiliary
+algebra of a channel. Here it measures the block size in a norm.
+Yang and Qian \cite[Theorem 7.2 and Lemma 7.3]{YQ} obtain a two-sided
+deficit of order $D^{-4}$ for a Bell inequality at Schmidt rank at
+most $D$. Their eleven and twelve count measurement settings for
+two parties. In Proposition~\ref{rate}, the fourth power of the
+inverse block size comes from a second-order zero in
+\eqref{deficit} and a rational approximation with error $O(m^{-2})$. We have no matching lower estimate.
+
+
+\section{A uniform gap for at most eleven blocks}\label{frontier}
+
+The obstruction in Lemma~\ref{strict} uses integer multiplicities.
+By itself it cannot yield a gap independent of the block size. Here
+we use a different obstruction. Near equality would force a collection
+of positive matrices to behave like projections whose sum is a
+scalar strictly between zero and one on their common support.
+
+\begin{theorem}\label{gap}
+For $1\le n\le11$, $m\ge1$ and $p\in\{4,4/3\}$,
+\[
+ \nu_{p,m}(A_n)^4\le 3+2\sqrt2-10^{-8}.
+\]
+Thus twelve is the least order in this sign family for which the
+supremum in fourth powers equals $3+2\sqrt2$. This does not decide
+attainment of smaller suprema. Section~\ref{blocksection} treats $n=11$.
+\end{theorem}
+
+We first record a rectangular estimate. For a matrix $B$ put
+$|B|=(B^*B)^{1/2}$ and $C=(BB^*)^{1/2}$.
+
+\begin{lemma}\label{rect}
+Let $H,K$ be Hermitian matrices on the target and source spaces
+of $B$, respectively. Then
+\[
+ \HS{|H|C-C^2}\le\HS{HB-BK}+\HS{B^*B-K^2}.
+\]
+\end{lemma}
+\begin{proof}
+Since $C^2=BB^*$, cyclicity gives $\HS{ZC}=\HS{ZB}$ for every
+compatible $Z$. Singular value decomposition gives $CB=B|B|$, even
+for singular $B$. Taking $Z=|H|-C$, the left side becomes
+$\HS{|H|B-B|B|}$. Insert $B|K|$ and apply the triangle inequality.
+In eigenbases of $H$ and $K$ the squared entries of the first difference
+are bounded term by term using $||h|-|k||\le|h-k|$.
+For the second difference use
+$\HS{B(|B|-|K|)}=\HS{|B|(|B|-|K|)}$.
+In eigenbases of $|B|$ on the left and $|K|$ on the right, the
+entries of $|B|(|B|-|K|)$ and $|B|^2-|K|^2$ are
+$b(b-t)w$ and $(b^2-t^2)w$, with $w$ the same change-of-basis
+entry. Use $b|b-t|\le |b^2-t^2|$ for $b,t\ge0$ and sum squares.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{gap}]
+By zero extension, Hermitian dilation and levelwise duality, it
+suffices to treat a nonzero Hermitian $X=O+D$ at exponent four
+with eleven blocks. As before, $D=EX$. Let $F$ denote the sum of
+the two squared norms on the right of \eqref{sos}. Put
+\[
+ s=\sqrt2,\quad u=\sqrt3,\quad c=\frac{u-s}{2u},\quad
+ \alpha=c^{-1}=6+2\sqrt6,\quad \beta=11-\alpha.
+\]
+In particular $1/10<\beta<11/100$, by squaring. Define
+\[
+ H=cD-O/(2u),\qquad L=|H|,\qquad
+ a=\HS{H^2},\qquad \varepsilon=\HS{H^2-HD}.
+\]
+Here $EH=cD$ and $a>0$, since $H=0$ would force $D=O=0$.
+Direct multiplication gives
+\[
+ 12(H^2-HD)=O^2-D^2+s(OD+DO)+u(OD-DO).
+\]
+Cauchy--Schwarz gives $\varepsilon\le\sqrt F/6$.
+
+Let $V_i$ include the $i$th block, $D_i=V_i^*DV_i$,
+$B_i=\sqrt\alpha\,HV_i$ and $C_i=(B_iB_i^*)^{1/2}$. Then
+$\sum_i C_i^2=\alpha H^2$. Introduce
+$e=(\sum_i\HS{LC_i-C_i^2}^2)^{1/2}$. We have
+\begin{align*}
+ HB_i-B_iD_i&=\sqrt\alpha\,(H^2-HD)V_i,\\
+ B_i^*B_i-D_i^2&=\alpha V_i^*(H^2-HD)V_i .
+\end{align*}
+The second equality uses $V_i^*HV_i=cD_i$. The first family
+partitions the columns up to a scalar. The second keeps just the
+diagonal blocks up to a scalar. Lemma~\ref{rect} and the triangle
+inequality for the direct sum therefore give
+\begin{equation}\label{residual11}
+ e\le(\sqrt\alpha+\alpha)\varepsilon\le15\varepsilon.
+\end{equation}
+
+Write $\|Z\|_\oplus^2=\sum_i\HS{Z_i}^2$. Put
+$S_i=H^2-C_i^2$ and $T_i=(L-C_i)^2$. We have
+$\sum_iS_i=\beta H^2$ and $\|S-T\|_\oplus\le2e$.
+Indeed $S_i-T_i$ is $LC_i-C_i^2$ plus its adjoint.
+Positivity gives $\tr(T_iT_j)\ge0$ even when the factors do not
+commute. Hence
+\begin{equation}\label{upper11}
+ \|S\|_\oplus\le\HS{\sum_i T_i}+2e
+ \le\beta a+2(\sqrt{11}+1)e .
+\end{equation}
+On the other hand $\sum_i\HS{LC_i}^2=\alpha a^2$ by cyclicity.
+Expanding $\sum_i\HS{C_i^2}^2$ around the family $(LC_i)_i$ and
+using Cauchy--Schwarz gives a lower bound $\alpha a^2-2\sqrt\alpha\,ae$.
+Thus
+\begin{equation}\label{lower11}
+ \|S\|_\oplus^2=(11-2\alpha)a^2+\sum_i\HS{C_i^2}^2
+ \ge\beta a^2-2\sqrt\alpha\,ae.
+\end{equation}
+If $e\le a/125$, \eqref{lower11} gives at least $0.044a^2$ whereas
+the square of \eqref{upper11} gives at most $0.0361a^2$.
+Here $2\sqrt\alpha<7$ and $2(\sqrt{11}+1)<10$. We conclude that
+$a<125e\le1875\varepsilon$.
+
+Finally $cD^2=E(HD)$ implies $c\HS{D^2}\le a+\varepsilon$ by
+Hilbert--Schmidt contractivity of $E$. Since $X=(1+u-s)D-2uH$,
+\[
+ \four X\le\big((1+u-s)\sqrt\alpha+2u\big)\sqrt{a+\varepsilon}
+ <8\sqrt{1876\varepsilon}.
+\]
+Use $1+u-s<4/3$, $\sqrt\alpha<10/3$ and $2u<7/2$.
+By \eqref{sos} and $2/(s-1)>9/2$,
+\[
+ \Lambda{}-\frac{\md{X-2EX}}{\md X}=
+ \frac{2F}{(s-1)\md X}
+ >\frac{162}{4096\cdot1876^2}>10^{-8}.
+\]
+The bound is independent of the size of the eleven blocks, as required.
+\end{proof}
+
+\begin{corollary}\label{finite99}
+For $p=4$ and $p=4/3$, the following strict separation holds between
+all eleven-block levels and one finite twelve-block level.
+\[
+ \nu_{p,\infty}(A_{11})^4<5.82842712<\nu_{p,99}(A_{12})^4.
+\]
+\end{corollary}
+\begin{proof}
+The first inequality follows from Theorem~\ref{gap} and squaring
+the rational upper bound $\sqrt2<1.414213565$.
+Take two iterations in the construction of Proposition~\ref{rate}.
+They give $(r,d)=(99,109)$ and $q=109/1188$. Choose $x=-614$, $y=377$
+on the two orthogonal ranges. For $z=qx+(1-q)y$ the ratio is
+\[
+ \frac{q(x-2z)^4+(1-q)(y-2z)^4}{qx^4+(1-q)y^4}
+ =\frac{234790661588103143573}{40283708896980668988}>5.82842712.
+\]
+Compression and duality give the second inequality. We make no
+claim that $99$ is the first separating level.
+\end{proof}
+
+
+\section{The scalar extremizers in dimension eleven}\label{scalar}
+
+The sharp bound is already known from Theorem~\ref{levels}. Here
+we give a separate proof at level one that also tracks equality.
+Its extra information is the complete orbit of maximizing matrices.
+In the analysis of order eleven write $a=a_{11}$. At level one let
+$T(X)=X-2\diag(X)$, where $\diag$ retains just the diagonal. We use
+the same ordinary trace, fourth moment $\md X=\tr((X^*X)^2)$ and
+Schatten norm $\four X=(\md X)^{1/4}$ as before. Section~\ref{blocksection}
+allows arbitrary block sizes. For context on amplifications and transference
+see \cite{CW,NR,CS}. A lower bound from circulant inputs alone need
+not control a general Schur multiplier.
+
+\begin{theorem}[Level one]\label{eleven-scalar}
+With $a=a_{11}$, let $W$
+have diagonal $-a$ and off-diagonal entries $1$. Then
+\[
+  \max_{0\ne X\in M_{11}(\C)}\frac{\md{TX}}{\md X}
+     =\frac{a(a^2+30)+90}{a(a^2+30)-90}=R.
+\]
+Equality holds precisely for $X=cUWV$, where $c>0$ and $U,V$ are diagonal
+unitaries. In particular $1.5537669193<R^{1/4}<1.5537669194$.
+\end{theorem}
+The defining polynomial is strictly increasing on the positive
+half-line and changes sign between $3$ and $4$. Both $W$ and $TW$
+are real symmetric. Their eigenvalues on the constant vector are
+$10-a$ and $10+a$, respectively. On its orthogonal complement the
+eigenvalues are $-1-a$ and $a-1$. Consequently
+\[
+ \frac{\md{TW}}{\md W}
+ =\frac{(10+a)^4+10(a-1)^4}{(10-a)^4+10(a+1)^4}
+ =\frac{910+360a+60a^2+a^4}{910-360a+60a^2+a^4}=R,
+\]
+where the last equality uses $910=3a^4+60a^2$. The decimal
+bounds follow by rational bisection on $[3,4]$ and comparison of
+fourth powers. On this interval $a(a^2+30)>90$ and the expression
+for $R$ decreases. The main issue is the upper bound for arbitrary
+complex inputs. In particular $3+2\sqrt2-R>10^{-4}$.
+
+\subsection{A comparison with explicit remainders}
+
+The Frobenius norm is denoted by $\HS{\cdot}$. A nonzero diagonal
+input has quotient one. For every other nonzero input, first scale the
+off-diagonal part to Frobenius norm $\sqrt{11}$ by multiplying the
+whole matrix by a positive constant. Then multiply row $i$ by a unit
+scalar making entry $(i,i)$ real and nonpositive, taking the scalar
+to be $1$ at a zero diagonal entry. These operations preserve the
+quotient because $T$ commutes with diagonal multiplication. We obtain
+\[
+ X=A-\sqrt t Y,\quad A_{ii}=0,\quad\HS A^2=11,\quad
+ Y=\diag(y_i),\quad y_i\ge0,\quad t=a^2/10=11/\sqrt{30}-1.
+\]
+Use the constants
+\[
+ K=(t+3)/2,\quad u=2a/9,\quad v=Ku>1,\quad b=2\sqrt t/u=9/\sqrt{10}.
+\]
+In particular $R=(1+v)/(v-1)$. Write $r_i,c_i$ for the squared Euclidean
+norms of row and column $i$ of $A$, $s_i=(r_i+c_i)/2$, and put
+\[
+ \begin{gathered}
+ E=\sum_i(r_i^2+c_i^2),\quad V=E-22=\sum_i[(r_i-1)^2+(c_i-1)^2],\\
+ D=\sum_i(r_i-c_i)^2,\quad P=\md A,\quad M=2P-E .
+ \end{gathered}
+\]
+Thus $M$ is the sum of squared off-diagonal Frobenius norms of the two
+Gram matrices. Let $\off$ delete the diagonal. Each sum over $O$ below
+uses $A$ and $A^*$ with multiplicity.
+\begin{align*}
+ L&=t\sum_O\HS{YO-O^*Y}^2,\\
+ B&=\sum_O\HS{u\off(O^*O)-\sqrt t(YO+O^*Y)}^2,\\
+ C&=t^2\sum_i[(r_i-y_i^2)^2+(c_i-y_i^2)^2]+(K-1)L+KB .
+\end{align*}
+We have $L\le C$, $2B\le C$ and $D\le2C$ since $t>1$.
+
+\begin{lemma}\label{dual}
+For $z\ge0$ put $K_z=(z+3)/2$, $u_z=v/K_z$. Then
+\begin{align*}
+ F&:=(1+v)\md X+(1-v)\md{TX}\\
+  &=(1-z^2)E+(1-K_z u_z^2)M+C_z ,
+\end{align*}
+where $C_z$ replaces the first term of $C$ by
+$\sum_i[(zr_i-ty_i^2)^2+(zc_i-ty_i^2)^2]$, and replaces $K,u$ in the
+remaining terms by $K_z,u_z$ while leaving $t$ fixed.
+\end{lemma}
+\begin{proof}
+Average the row and column Gram expansions. For each off-diagonal
+entry let $g$ come from $O^*O$ and $h$ from $-\sqrt t(YO+O^*Y)$.
+The half-sum of $(1+v)|g+h|^2$ and $(1-v)|g-h|^2$ equals
+$(1-K_zu_z^2)|g|^2+(1-K_z)|h|^2+K_z|u_zg+h|^2$.
+The sum of the $|h|^2$ over both orientations, plus $L$, equals
+$4t\sum_i(r_i+c_i)y_i^2$ by the parallelogram identity. The diagonal
+terms are $\sum_i[(r_i+ty_i^2)^2+(c_i+ty_i^2)^2]$. Collecting terms
+gives the identity.
+\end{proof}
+
+All terminating decimals in the proof denote rationals. For $z=t$ set
+$\delta=8.1E-M$ and $\gamma=1-Ku^2=(t^2-1)/8.1$. Thus
+$F=C-\gamma\delta$ with $0<\gamma<0.0021$. From now on assume the
+quotient is at least $R$, equivalently $F\le0$. Hence
+\begin{equation}\label{small}
+ 0\le C\le\gamma\delta\le0.0021\delta .
+\end{equation}
+For $z=0.99165$ the coefficient $1-2v^2/(z+3)$ is negative and
+\[
+ 1-z^2+7.9(1-2v^2/(z+3))>0.0000028 .
+\]
+These comparisons follow by substituting $v^2=10t(t+3)^2/81$ and
+$1.00831604418<t<1.00831604420$, which follows by squaring.
+Since $K_z>1$ and $C_z\ge0$, the assumption $M\le7.9E$ would give
+$F>0$ by Lemma~\ref{dual}. Thus $M>7.9E$.
+
+\subsection{Localization by Gram estimates}
+\begin{lemma}\label{gram}
+Under the normalization above, $M\le178.2+1.5D$.
+\end{lemma}
+\begin{proof}
+Put $d_{ij}=|A_{ij}|^2$, $G=\sum_{ij}d_{ij}^2$ and $J_0=\sum_i r_ic_i$.
+For $i\ne j$ Cauchy--Schwarz on the nine remaining coordinates bounds
+$|(A^*A)_{ij}|^2$ by $(c_i-d_{ji})(c_j-d_{ij})$. Summing this product
+and its counterpart for $A^*$ gives
+\[
+ M\le 2\cdot11^2-E-4J_0+2\sum_{ij}d_{ij}d_{ji}
+ \le 242-E-4J_0+2G.
+\]
+Alternatively, bounding the squared absolute sum of nine products by
+nine times the sum of their squared moduli gives $M\le9(E-2G)$.
+Taking three quarters of the first bound and one quarter of the
+second gives $M\le181.5+1.5D-3G$, since $D=E-2J_0$.
+The 110 off-diagonal entries $d_{ij}$ sum to 11, so $G\ge121/110$
+by Cauchy--Schwarz. This proves the claimed bound.
+\end{proof}
+Consequently $C<0.00042E$ and $7.9E<178.2+3C$. These imply
+$E<178.2/(7.9-3\cdot0.00042)<22.561$, $C<0.01$ and $0\le V<0.561$. As $\sum_i(s_i-1)=0$, Cauchy--Schwarz
+on the other ten coordinates yields $11(s_i-1)^2\le5V$.
+Also $2(s_i-y_i^2)^2\le C$. Thus
+\begin{equation}\label{coord}
+ 0.49\le s_i\le1.51,\qquad 0.64\le y_i\le1.26 .
+\end{equation}
+
+\subsection{One isolated eigenvalue}
+
+Write $A=H+\mathrm iJ$ with $H,J$ Hermitian of zero diagonal and set
+$j=\HS J^2$. Then $\tr H^2=11-j$ and $s_i=(H^2+J^2)_{ii}$. We have
+\[
+ L=2t\big(\HS{YH-HY}^2+\HS{YJ+JY}^2\big).
+\]
+Since $(y_i+y_k)^2\ge1.28^2$, we get $3j\le C$.
+The two Gram matrices are $H^2+J^2\pm\mathrm i(HJ-JH)$, whence
+\[
+ P=\HS{H^2+J^2}^2+\HS{HJ-JH}^2,\qquad
+ 0\le P-\tr H^4\le 66j+j^2 .
+\]
+Indeed $\tr(H^2J^2)=\HS{HJ}^2\le11j$ and $\HS{J^2}\le j$.
+Using $2P=M+E>8.9E$ gives $\tr H^4>97.65$.
+
+Let $\alpha$ be an eigenvalue of $H$ of largest modulus, $e$ a
+corresponding unit vector and $\Pi=ee^*$. Call the other eigenvalues
+$x_1,\ldots,x_{10}$. Set
+\[
+ q=\alpha^2,\quad h=10-q,\quad Z=H-1.1\alpha\Pi+0.1\alpha I,\qquad
+ S=\HS Z^2=\sum_k(x_k+\alpha/10)^2=1.1h-j.
+\]
+Here $\sum_k x_k=-\alpha$, $h\ge0$ and $Z\Pi=\Pi Z=0$.
+
+\begin{lemma}\label{eigen-gap}
+We have $9.85<q\le10$, $S<0.165$ and $|\alpha-x_k|>3$ for every $k$.
+\end{lemma}
+\begin{proof}
+The trace $\tr H^4$ is at most both $11q$ and $q^2+(11-q)^2$.
+The first bound gives $q>8.8$ and the second then gives $q>9.8$.
+Thus $S<0.22$. For $m=-\alpha/10$ we have $m^2\le0.1$,
+$x_k^2\le2m^2+2S\le0.64$ and
+\[
+ x_k^4=m^4+4m^3(x_k-m)+(x_k^2+2x_km+3m^2)(x_k-m)^2 .
+\]
+The last coefficient is at most two. Hence $\sum_k x_k^4\le0.1+2S<0.54$.
+If $q\le9.85$, then $\tr H^4<9.85^2+0.54<97.65$. This proves the
+claims since $|\alpha-x_k|\ge1.1|\alpha|-\sqrt S$.
+\end{proof}
+
+\subsection{Controlling the diagonal}
+
+Let $p_i=|e_i|^2$. We have $Z_{ii}=\alpha/10-1.1\alpha p_i$.
+Squaring $H=1.1\alpha\Pi-0.1\alpha I+Z$ and inserting this diagonal gives
+\[
+ s_i=1.21q p_i-0.01q+(Z^2)_{ii}+(J^2)_{ii}.
+\]
+The last two terms sum to at most $S+j=1.1h$. It follows that
+$p_i\ge(0.49+0.0985-0.165)/12.1=0.035$.
+In particular the dominant eigenvector has no vanishing coordinate.
+
+Put $\mu=e^*Ye$, $\bar y=\sum_i y_i/11$ and $W_y=\sum_i(y_i-\bar y)^2$.
+In a unitary eigenbasis of $H$ starting with $e$, the first row and
+column of the commutator contribute at least
+$2\sum_k |\alpha-x_k|^2|\langle e_k,Ye\rangle|^2
+\ge18\|(I-\Pi)Ye\|_2^2$ to its squared Frobenius norm,
+where $He_k=x_ke_k$. Since the ordinary mean minimizes
+$\sum_i(y_i-a')^2$ over real $a'$, we get
+\[
+ C\ge L\ge36\sum_i p_i(y_i-\mu)^2\ge1.26W_y.
+\]
+Cauchy--Schwarz gives $2(\sum_i y_i^2-11)^2\le11C$ from the first
+term of $C$. Write $z=11(\bar y^2-1)$. Then $2(z+W_y)^2\le11C$,
+$W_y\le0.8C$ and $W_y^2\le0.01C$. Hence
+\[
+ z^2\le(6/5)(z+W_y)^2+6W_y^2\le7C,\qquad
+ N:=\sum_i(y_i-1)^2=W_y+\frac{z^2}{11(\bar y+1)^2}\le1.1C
+\]
+using $\bar y+1\ge1.6$. Split $r_i-1=(r_i-y_i^2)+(y_i^2-1)$ and
+similarly for $c_i$. The bound $(u_1+u_2)^2\le4u_1^2+(4/3)u_2^2$
+and \eqref{coord} give
+\begin{equation}\label{variance}
+ V\le4C+\tfrac83(2.26)^2N\le4C+14N\le20C .
+\end{equation}
+
+\subsection{Collapsing the remaining spectrum}
+
+Let $f(x)=x^2-bx-1$. The diagonal of $f(H)$ has entries
+$s_i-1-(J^2)_{ii}$. Its squared norm is at most $0.55V+11j^2$,
+using the weights $1.1,11$ in Cauchy--Schwarz. Average the two
+residuals defining $B$ and divide by $u$. This yields
+\[
+ G_1=\off(H^2+J^2)-\frac b2(YH+HY),\qquad \HS{G_1}^2\le B/(2u^2).
+\]
+Consequently
+\[
+ \off f(H)=G_1-\off(J^2)+\frac b2((Y-I)H+H(Y-I)).
+\]
+The squared norm of the last summand is bounded by
+$b^2\sum_i(y_i-1)^2(H^2)_{ii}\le8.1\cdot1.51N$. Use the three
+weights $6,30,5/4$ whose reciprocals sum to one. As $u^2=40t/81$,
+$B\le C/2$ and $j^2\le C/900$, we obtain
+\begin{equation}\label{residual}
+ \HS{f(H)}^2\le0.55V+41j^2+3.1C+15.5N\le32C.
+\end{equation}
+If $\alpha\le0$ then $f(\alpha)>8$, contradicting \eqref{residual}.
+Thus $\alpha>0$ and $x_k\le-\alpha/10+\sqrt S<0.1$.
+It follows that
+$|f(x_i)-f(x_k)|=|x_i-x_k||b-x_i-x_k|\ge2.6|x_i-x_k|$.
+The pairwise formula for variance yields
+\[
+ 6.76S\le\frac1{20}\sum_{i,k}(f(x_i)-f(x_k))^2
+ \le\sum_i f(x_i)^2\le32C .
+\]
+Since $1.1h=S+j$ and $j\le C/3$, we get
+$h\le(32/6.76+1/3)C/1.1<5C$ when $C>0$ and $h=0$ when $C=0$.
+
+\begin{proof}[Conclusion of Theorem~\ref{eleven-scalar}]
+By convexity $\sum_k x_k^4\ge10(-\alpha/10)^4$, so
+$P\ge\tr H^4\ge1.001(10-h)^2$. Using \eqref{variance} and $h\le5C$
+we deduce
+\[
+ \delta=9.1 E-2P
+ \le9.1 V+40.04h-2.002h^2\le387C .
+\]
+By \eqref{small}, $0\le C\le0.8127C$, so $C=\delta=F=0$.
+This excludes strict improvement. Equality forces $j=h=S=N=0$,
+hence $Y=I$, $J=Z=0$, $\alpha=\sqrt{10}$ and
+$A=1.1\sqrt{10}\Pi-I/\sqrt{10}$. Its diagonal forces
+$|e_i|^2=1/11$. Writing $e_i=u_i/\sqrt{11}$, the off-diagonal
+entries are $u_i\overline{u_k}/\sqrt{10}$, and the input diagonal
+is $-a/\sqrt{10}$. Undoing the normalization gives the asserted orbit.
+Conversely $T$ commutes with diagonal unitaries on both sides, and
+the quotient is invariant under positive scaling.
+\end{proof}
+
+\subsection{A consequence for a circulant on vectors}
+For $J$ the all-ones matrix, the vector reflection is $I-2J/11$.
+Multiplication by $-11/2$ gives the circulant with diagonal
+$-9/2$ and all other entries $1$. Thus the relevant case in the
+notation of \cite{BKM,Sah} is $A(11,-9/2,1)$. For the more general
+operator $I-\gamma E$ on a probability space see
+\cite[Theorem 3.4]{SS}. The reflection has $\gamma=2$,
+whereas ordinary centering has $\gamma=1$.
+\begin{corollary}
+On $\ell_4^{11}(\C)$ the map $x\mapsto x-2\mu\Id$,
+$\mu=\sum_i x_i/11$, has norm $R^{1/4}$. Its nonzero maximizing
+vectors are the permutations and nonzero complex multiples of
+$(10-a,-1-a,\ldots,-1-a)$.
+\end{corollary}
+\begin{proof}
+Index the coordinates by $\mathbb Z/11\mathbb Z$ and put
+$\omega=\exp(2\pi\mathrm i/11)$, $F_{jk}=\omega^{jk}/\sqrt{11}$.
+Then $X=F\diag(x)F^*$ is circulant with constant diagonal $\mu$,
+$\md X=\sum_i|x_i|^4$ and $TX=F\diag(x-2\mu\Id)F^*$.
+Thus Theorem~\ref{eleven-scalar} gives the upper bound. The vector displayed
+above gives $X=W$, proving attainment.
+
+If a nonzero vector attains the bound, $X=cUWV$ by the equality
+statement. Writing $u_i=U_{ii}$ and $v_i=V_{ii}$, the diagonal gives
+$cu_iv_i=-\mu/a=\lambda$ independent of $i$, with $\lambda\ne0$.
+As $W=J-(1+a)I$, the matrix $X+(1+a)\lambda I=cUJV$ has rank one.
+After conjugation by $F^*$ this becomes the diagonal matrix with
+entries $x_i+(1+a)\lambda$. At most one entry can be nonzero.
+Their sum is $11\lambda$, so there is exactly one and its value is
+$11\lambda$. Conversely, if the exceptional index is $k$, the
+corresponding matrix is $\lambda D_kWD_k^*$ where
+$D_k=\diag((\omega^{jk})_j)$. This proves both directions.
+\end{proof}
+
+\paragraph{Fourier comparison at finite levels.}
+Fix $1<p<\infty$. Write $b_m(n)$ for the norm of
+$(X_i)_{i=1}^n\mapsto(X_i-2\bar X)_{i=1}^n$ on $\ell_p^n(S_p^m)$,
+where $\bar X=n^{-1}\sum_i X_i$. On the cyclic group this map negates the constant Fourier
+coefficient and preserves all other coefficients.
+Equality of the complete norms is a case of Fourier--Schur
+transference \cite[Theorem 2.7(b)]{NR}, \cite{CS}.
+For the issue of attainment the following direct comparison keeps
+track of the sizes.
+\[
+ b_m(n)\le \nu_{p,m}(A_n)\le b_{nm}(n).
+\]
+For the first inequality conjugate $\diag(X_1,\ldots,X_n)$ by
+the Fourier unitary on the block indices. Each diagonal block is
+then $\bar X$. Undoing the conjugation after reflection produces
+the diagonal with entries $X_i-2\bar X$.
+For the second, take a block matrix $X$ and set
+$U=\diag(\omega^i I_m)_{i=1}^n$ for a primitive $n$th root $\omega$.
+The list $(U^j X U^{-j})_{j=0}^{n-1}$ has mean $EX$. The reflected
+list consists of unitary conjugates of $X-2EX$, so the common
+factor $n^{1/p}$ cancels in the ratio of norms.
+Consequently the two suprema agree and finite attainment for either
+sequence implies finite attainment for the other. The comparison
+does not identify their first attaining levels.
+
+
+The remaining sections consider whether the comparison in
+\eqref{chain} holds at a level below five. We work at exponent
+four throughout. Duality for the level norms need not preserve
+a restriction on the input. We return to $a=a_{11}$ and
+$R$ from Section~\ref{intro}.
+
+\section{A dimension threshold for the trace reflection}\label{tracecase}
+
+For a complex $n\times n$ matrix, $n\ge1$, put
+$S_n(X)=X-2(\tr X/n)I$. This map uses a single scalar mean.
+The block reflection uses the full diagonal blocks.
+
+\begin{theorem}\label{tracethreshold}
+The least $n$ such that some complex matrix satisfies
+$\md{S_n X}>R\md X$ is $54$. This is also the least dimension
+for the same strict inequality on diagonal matrices, equivalently
+for reflection about the mean on complex $\ell_4^n$.
+\end{theorem}
+
+We first prove a scalar estimate with a slack variable. It will
+allow the matrix input to be nonnormal. Set
+\[
+ b=a^2,\quad w=av,\quad c=b^2-6b-8w-3,\quad
+ L=4+12w+12b+4wb,\qquad v=\frac{a(a^2+30)}{90}.
+\]
+Thus $3b^2+60b=910$ and $9w=b+91/3$. Substitution and
+monotonicity on the positive half-line give
+\[
+ 10.083\le b\le10.084,\quad 4.49\le w\le4.491,\quad
+ 0<c<2.3,\quad L\ge350 .
+\]
+For the bound on $c$ use $b^2=910/3-20b$. Define
+\[
+ G(x,u)=(u+b)^2+4bx^2-4wx(u+b),\qquad
+ s(x)=\begin{cases}1&x<8,\\-10&x\ge8.\end{cases}
+\]
+
+\begin{lemma}\label{twolines}
+For real $x,u$ with $u\ge x^2$ we have both inequalities
+\begin{align*}
+ G(x,u)+Lx&\ge c\,s(x),\\
+ G(x,u)+(L+9/2)x&\ge(c-9/2)s(x)-81/1600 .
+\end{align*}
+\end{lemma}
+\begin{proof}
+If $1\le x<8$, completing the square in $u$ gives
+$G(x,u)\ge4(b-w^2)x^2\ge-41x^2$. Hence
+$G(x,u)+Lx\ge22x$, which suffices.
+Outside this interval $x^2+b-2wx\ge0$, so $G(x,u)\ge G(x,x^2)$.
+Write $g(x)=G(x,x^2)+Lx$. Direct expansion gives
+\begin{align*}
+ g(x)-c&=(x+1)^2\big[x^2-(2+4w)x+3+8w+6b\big],\\
+ g(x)+10c&=(x-10)^2\big[x^2+(20-4w)x+300-80w+6b\big].
+\end{align*}
+For $x\le1$ the first bracket is positive and is at least $100$
+when $x\le-1$. For $x\ge8$ the second is at least $(x+1)^2$.
+This proves the first inequality. For the second use
+\[
+ 100r^2+(9/2)r+81/1600=(10r+9/40)^2
+\]
+with $r=x+1$ for $x\le-1$ and $r=x-10$ for $x\ge9$.
+On $[-1,1]$ the correction $(9/2)(x+1)$ is nonnegative.
+On $[8,9]$ the second factorization gives $g(x)+10c\ge81$
+and the correction $(9/2)(x-10)$ is at least $-9$.
+\end{proof}
+
+\begin{lemma}\label{counting}
+If $n\le53$, $\sum_{i=1}^n x_i=0$ and $u_i\ge x_i^2$, then
+$\sum_i G(x_i,u_i)\ge0$.
+\end{lemma}
+\begin{proof}
+Let $k$ count the indices for which $x_i\ge8$.
+If $11k\le n$, summing the first line gives the lower bound
+$c(n-11k)\ge0$. Otherwise $n\le43(11k-n)$.
+Indeed, for $k\le4$ use $n\le11k-1\le43$, and for $k\ge5$
+use $11k-n\ge2$ and $n\le53$. Summing the second line gives
+\[
+ \sum_iG(x_i,u_i)\ge (9/2-c)(11k-n)-81n/1600>0
+\]
+since $9/2-2.3>43\cdot81/1600$. At $n=54$, $k=5$
+the integer estimate fails.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{tracethreshold}]
+Let $z=\tr X/n$. The case $z=0$ is immediate. Otherwise scale
+by $-a/z$ to obtain $A-aI$ with $\tr A=0$. Its image is $A+aI$.
+By unitary conjugation diagonalize $(A+A^*)/2$, and write
+$x_i=\Re A_{ii}$ and $u_i=(A^*A)_{ii}$. Then $\sum_i x_i=0$
+and $u_i\ge x_i^2$. Put $B_\pm=(A\pm aI)^*(A\pm aI)$.
+These Gram matrices have identical off-diagonal entries and
+diagonal entries $u_i+b\pm2ax_i$. Therefore
+\[
+ \frac{(1+v)\md{A-aI}+(1-v)\md{A+aI}}2
+   =\sum_i G(x_i,u_i)+\sum_{i\ne j}|(A^*A)_{ij}|^2 .
+\]
+Apply Lemma~\ref{counting} and use $(1+v)/(v-1)=R$.
+For $n=54$ take a diagonal matrix with five entries $-86$
+and forty-nine entries $53$. The mean is $2167/54$, so the
+fourth-moment ratio is the fraction in Corollary~\ref{five}.
+\end{proof}
+
+\subsection{Which twelve-block inputs does this settle?}
+
+\begin{corollary}\label{supported}
+Let $E$ retain the twelve diagonal blocks of size $m$. Let
+$V,W:\C^r\to\C^{12m}$ be isometries, $VW^*$ block diagonal,
+$X=VYW^*$ and $EX=zVW^*$ for some $z\in\C$. Within this class
+the smallest block size allowing $\md{X-2EX}>R\md X$ is five.
+\end{corollary}
+\begin{proof}
+The trace pairing with the block diagonal $VW^*$ gives
+\[
+ \tr Y=\tr((VW^*)^*X)=\tr((VW^*)^*EX)=zr .
+\]
+If $r=0$ then $X=0$. Otherwise $X-2EX=V S_r(Y) W^*$.
+The two isometries preserve the nonzero singular values. Thus
+$r\le53$ precludes a strict improvement, in particular whenever
+$m\le4$. For the example in Corollary~\ref{five}, take both
+isometries to be the inclusion of the range of $D$ in $V^{12}$
+using an orthonormal basis of that range. Its dimension is $54$,
+$DXD=X$, and $EX=\mu D$. This proves sufficiency.
+\end{proof}
+
+This includes arbitrary off-diagonal blocks when all diagonal
+blocks are a common scalar times unitaries. It also permits
+smaller supports, provided the input acts between the corresponding
+subspaces. The unrestricted minimum for twelve blocks remains open
+here. The result on this restricted input class is for exponent
+four. Duality of the full operator norms need not preserve the class.
+
+\section{Mixing between singular subspaces}\label{mixsec}
+
+Two extensions of Corollary~\ref{supported} help locate a possible
+smaller example. Throughout this section the exponent is four.
+Write $D=E(X)$ for the pinching of a twelve-block input.
+
+\begin{theorem}\label{nomix}
+If $m\le4$ and $(DD^*)X=X(D^*D)$, then $\md{X-2D}\le R\md X$.
+The singular values of $D$ may be unequal or zero.
+\end{theorem}
+\begin{proof}
+Choose a block diagonal unitary $U$ diagonalizing $D^*D$.
+Put $P=DU$, $Y=XU$ and $H=P^*P=\diag(h_i)$.
+Then $PP^*Y=YH$ and $PP^*P=PH$. The diagonal entries
+of $P^*Y$ are $h_i$, since $P$ is block diagonal and $E(Y)=P$.
+For $J,K$ chosen from $P,Y,Y-2P$, the matrix $J^*K$ commutes
+with $H$ by the two intertwining identities.
+
+For each distinct $t=h_i$, let $P_t,Y_t$ denote the columns with
+label $t$, and $r_t$ their number. The Gram matrices of $Y$ and
+$Y-2P$ split along these sets of columns. Thus their fourth moments
+are sums of fourth moments of the corresponding rectangular pieces.
+For $t=0$ we have $P_t=0$. Otherwise put $F_t=P_t^*Y_t$.
+Its trace is $r_t t$, and $P_t^*P_t=tI$. Since $P_s^*Y_t=0$
+for $s\ne t$, we have $P_tP_t^*Y_t=tY_t$. Consequently
+\[
+ F_t^*F_t=tY_t^*Y_t,\qquad
+ (F_t-2tI)^*(F_t-2tI)=t(Y_t-2P_t)^*(Y_t-2P_t).
+\]
+Apply Theorem~\ref{tracethreshold} in dimension $r_t\le12m\le48$
+and cancel $t^2$. Sum over $t$ and undo the right unitary.
+\end{proof}
+
+\subsection{A rectangular coupling in one direction}
+
+For square matrices $A,B$ of sizes $r,s\ge1$ let $p=\tr A/r$,
+$q=\tr B/s$. For a rectangular $r\times s$ matrix $Z$, set
+\[
+ L=\begin{pmatrix}A&Z\\0&B\end{pmatrix},\qquad
+ L'=\begin{pmatrix}A-2pI&Z\\0&B-2qI\end{pmatrix}.
+\]
+\begin{theorem}\label{oneway}
+If $r,s\le53$, then for arbitrary complex $A,B,Z$,
+\[
+ \md{L'}+\frac{R-1}{2}\md Z\ \le\ R\md L .
+\]
+In particular a nonzero coupling forces strict inequality.
+\end{theorem}
+
+The estimate applies to a twelve-block input $X=V L W^*$ whenever
+$V,W$ are isometries and $E(X)=V\diag(pI,qI)W^*$.
+Indeed $X-2E(X)=V L' W^*$. The two trace identities and this
+pinching identity are hypotheses in the formal application. They
+are not inferred just from the triangular shape. For example, take
+$m=1$, split the twelve indices into two groups of six, and give
+$A$ constant diagonal $p$ and $B$ constant diagonal $q$, with
+$|p|\ne|q|$. Every nonzero $Z$ then violates the intertwining
+condition of Theorem~\ref{nomix} but satisfies Theorem~\ref{oneway}.
+
+\begin{lemma}\label{slacklines}
+Both inequalities in Lemma~\ref{twolines} remain valid when $G(x,u)$
+is replaced by $G(x,u)-21(u-x^2)$.
+\end{lemma}
+\begin{proof}
+Use the same notation as in the trace argument, including its
+scalar $L$ (the slope, unrelated to the triangular matrix).
+The bounds on $b,w$ give $b-w^2\ge-10.1$ and $170\le L-42w\le175$.
+If $x\le-1/10$ or $x\ge91/10$, then $x^2+b-2wx\ge21/2$.
+Hence $G(x,u)-G(x,x^2)\ge21(u-x^2)$ and the original lemma applies.
+For $-1/10\le x\le91/10$ we have
+\begin{align*}
+ G(x,u)-21(u-x^2)+Lx
+   &=(u+b-2wx-21/2)^2+(21+4b-4w^2)x^2\\
+   &\quad +(L-42w)x+21b-441/4\\
+   &\ge -19.4x^2+170x-1/2+21\cdot10.083-441/4\\
+   &\ge30 .
+\end{align*}
+Use $(L-42w)(x+1/10)\ge170(x+1/10)$ and then
+$x^2\le9x+91/100$. This gives both lines, using
+$x\ge8$ when $s(x)=-10$ in the second one.
+\end{proof}
+
+For $C\ge0$ define
+\[
+ J(A,C)=\md A+2\tr(CA^*A)+\tfrac14\HS C^2 .
+\]
+\begin{lemma}\label{charge}
+For $r\le53$ and $p=\tr A/r$, $J(A-2pI,C)\le R J(A,C)$.
+\end{lemma}
+\begin{proof}
+The assertion is immediate for $p=0$. Otherwise replace $A$ by
+$(-a/p)A$ and $C$ by $|a/p|^2 C$. This multiplies both sides by
+the same positive factor. Thus write the two inputs as $T-aI,T+aI$
+with $\tr T=0$. Conjugate so that $(T+T^*)/2=\diag(x_i)$.
+Use $B_\pm=(T\pm aI)^*(T\pm aI)$ and
+$\alpha=(1+v)/2$, $\beta=(1-v)/2$.
+
+Add $C/2$ to both Gram matrices. Their off-diagonal entries still
+coincide. With $u_i=(T^*T)_{ii}+C_{ii}/2$, the counting argument
+of Lemma~\ref{counting} and Lemma~\ref{slacklines} give
+\[
+ \alpha\HS{B_-+C/2}^2+\beta\HS{B_++C/2}^2
+  \ge 21\sum_i(u_i-x_i^2)\ge(21/2)\tr C .
+\]
+On the other hand
+\[
+ \alpha B_-+\beta B_+
+  =(T-wI)^*(T-wI)+(b-w^2)I\ \ge -10.1 I .
+\]
+Adding $\tr(C(\alpha B_-+\beta B_+))$ leaves a nonnegative
+quantity. By expansion it is
+$\alpha J(T-aI,C)+\beta J(T+aI,C)$, which proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{oneway}]
+Block multiplication and cyclicity give
+\[
+ \md L=J(A^*,ZZ^*)+J(B,Z^*Z)+\tfrac12\md Z .
+\]
+The two mixed terms are $2\HS{A^*Z}^2$ and $2\HS{ZB^*}^2$.
+Each $J$ accounts for one quarter of $\md Z$.
+Apply Lemma~\ref{charge} to $A^*$ with mean $\overline p$ and
+to $B$ with mean $q$. The remaining half is unchanged, giving the
+stated remainder. A lower triangular input follows by taking
+adjoints. With both off-diagonal rectangles present the displayed
+decomposition need not hold.
+\end{proof}
+
+\subsection{Two directions and a signed trace}
+
+Allow $W$ of size $s\times r$ in the other corner. Put
+\[
+ X=\begin{pmatrix}A&Z\\W&B\end{pmatrix},\quad
+ X'=\begin{pmatrix}A'&Z\\W&B'\end{pmatrix},\quad
+ A'=A-2pI,\quad B'=B-2qI .
+\]
+Write $c(X)=\Re\tr(Z^*AW^*B)$.
+\begin{theorem}\label{twoway}
+With the two trace means as above and $r,s\le53$,
+\[
+ \md{X'}-R\md X\le4\big(c(X')-R c(X)\big).
+\]
+Thus an improvement requires the signed trace on the right to
+increase past its scaled value.
+\end{theorem}
+\begin{proof}
+Put $H(A,W)=J(A,2W^*W)/2$. Expanding both diagonal blocks of
+$(X^*X)^2$ gives the identity
+\begin{align*}
+ \md X-4c(X)={}&H(A,W)+H(A^*,Z^*)\\
+                &+H(B,Z)+H(B^*,W^*).
+\end{align*}
+Indeed the off-diagonal block of $X^*X$ is $A^*Z+W^*B$.
+Twice its squared Frobenius norm contributes the signed term
+and two squared norms. Each corner contributes half of its own
+fourth moment to each of two $H$ terms. Apply Lemma~\ref{charge}
+to all four terms and subtract.
+\end{proof}
+
+For the original block reflection one still needs the two trace
+means and the pinching identity, exactly as for Theorem~\ref{oneway}.
+If the same hypotheses hold for both signs of $W$, at most one
+sign can give a strict improvement, since changing the sign negates
+both signed traces. For instance, for two groups of six scalar
+indices with constant diagonal within each group, this applies to
+arbitrary complex corners. A positive right-hand side alone does
+not certify a gain.
+
+\section{An unrestricted cut and an obstruction to extension}\label{cut}
+
+Here $R$ is still the fourth power of the optimum at eleven blocks.
+Fix a positive block size $m$. Split off the last of the twelve
+blocks and write
+\[
+ X=\begin{pmatrix}A&Z\\W&B\end{pmatrix},\qquad
+ X'=\begin{pmatrix}A'&Z\\W&-B\end{pmatrix},\qquad A'=T_m A .
+\]
+Thus $A$ has eleven blocks on each side and $B$ has size $m$.
+Here $T_m$ acts on eleven blocks as in Theorem~\ref{levels}.
+The corners are arbitrary complex rectangles. This is a different
+operation from replacing each diagonal sector by its trace reflection.
+There are no restrictions on the diagonal blocks.
+
+\subsection{Eliminating a scale and a phase}
+
+Use $A'$ as a variable in the following quantities, and set
+\begin{align*}
+ x(A)&=\HS{A^*Z}^2+\HS{WA^*}^2,\qquad
+ y=\HS{B^*W}^2+\HS{ZB^*}^2,\\
+ d&=R\md A-\md{A'}+(R-1)\md B,\quad
+ c=(R-1)(\md Z+\md W),\\
+ \tau&=-\tr\big(Z^*(A'+RA)W^*B\big),\\
+ h&=2\big(x(A')-R x(A)-(R-1)y\big)+4|\tau|.
+\end{align*}
+In particular $c,d\ge0$ by Theorem~\ref{levels}.
+
+\begin{theorem}\label{profile}
+For fixed $A,B,Z,W$ there are $t\in\R$ and $u\in\C$ with $|u|=1$
+such that the input with corners $tZ,tuW$ satisfies
+$\md{X'}>R\md X$ if and only if
+\[
+ h>0\qquad\text{and}\qquad h^2>4cd .
+\]
+Consequently a strict improvement at any of the first four positive
+block sizes exists if and only if there are matrices satisfying
+these two inequalities at $m=4$. There are such matrices at $m=5$.
+\end{theorem}
+\begin{proof}
+For the stated corners, block multiplication gives
+\[
+ \md{X'}-R\md X
+ =-d+\left[2\big(x(A')-Rx(A)-(R-1)y\big)
+        +4\Re(\overline u\tau)\right]t^2-ct^4 .
+\]
+The only phase-dependent term comes from the signed trace in the
+previous section. Choose $u=\tau/|\tau|$ when $\tau\ne0$, and $u=1$
+otherwise. This maximizes the expression at every fixed $t$.
+For $c>0$ and $h>0$ choose $t^2=h/(2c)$. The maximum is
+$-d+h^2/(4c)$. For $h\le0$ the maximum is $-d$. If $c=0$ the
+scalar test reduces to $h>0$ (for the matrix application both
+corners would vanish).
+
+Every input occurs with $t=u=1$, and the transformed corners still
+give an admissible input. For $m\le4$ extend by zero within each
+block, preserving both fourth moments. Finally the strict example
+of size five gives the last assertion.
+\end{proof}
+
+This eliminates two scalar parameters. The relative sizes and shapes
+of the two corners are still free. In particular the theorem does
+not decide whether a quadruple passes the test at size four.
+
+\subsection{A necessary energy increase}
+
+\begin{theorem}\label{energycut}
+For every such input,
+\begin{align*}
+ \md{X'}-R\md X
+ &\le \md{A'}-R\md A+\tfrac94 x(A')-\tfrac32 R x(A)\\
+ &\quad -(R-5)\md B-(R-11/2)(\md Z+\md W).
+\end{align*}
+Thus a strict improvement requires $3x(A')>2R x(A)$.
+This condition must hold for every choice of the block split off,
+by simultaneous permutation of block rows and columns.
+\end{theorem}
+\begin{proof}
+Put $l(A)=\Re\tr(Z^*AW^*B)$. For real $s$,
+\[
+ 0\le \HS{sA^*Z+W^*B}^2+\HS{sAW^*+ZB^*}^2
+   = s^2 x(A)+y+4s\,l(A).
+\]
+Use $s=1/2$ for $A$ and $s=1/4$ for $A'$. Together they give
+\[
+ -4(l(A')+R l(A))
+ \le \tfrac14 x(A')+\tfrac12 R x(A)+(4+2R)y .
+\]
+Substitute this into the previous expansion at $t=u=1$.
+The coefficient of $y$ becomes $6$. The nonnegative squares
+$\HS{B^*B-\tfrac32 Z^*Z}^2$ and $\HS{BB^*-\tfrac32 WW^*}^2$
+give $y\le 2\md B/3+3(\md Z+\md W)/4$. This proves the estimate.
+Use Theorem~\ref{levels} and $R>23/4$, which follows from
+$a>3.17$ and $av\le4.491$.
+\end{proof}
+
+\begin{corollary}\label{corecut}
+Fix the first eleven blocks to be the repeated two-value optimizer:
+diagonal blocks $-aI_m$ and off-diagonal blocks $I_m$.
+No choice of the last row and column of blocks can exceed $R$
+in fourth-moment ratio, at any block size.
+\end{corollary}
+\begin{proof}
+Let $P$ have every block equal to $I_m/11$, and $Q=I-P$.
+They are complementary orthogonal projections. Set
+$A_s=(10+s)P+(s-1)Q$. Then $A=A_{-a}$ and $A'=A_a$. More
+generally $P^*Q=PQ^*=0$ suffices for
+\[
+ x(A_s)=(10+s)^2 x(P)+(s-1)^2 x(Q).
+\]
+Since $0<a<3.18$, we have $4(10+a)^2\le15(10-a)^2$ and
+$4(a-1)^2\le15(a+1)^2$. Hence $4x(A')\le15x(A)$, which rules
+out the necessary increase by Theorem~\ref{energycut}.
+\end{proof}
+
+This also excludes any such extension after unitary changes of basis
+on individual block rows and columns, since these commute with the
+sign action and preserve both moments. The conclusion concerns this
+specified optimizer. It does not classify all amplified optimizers.
+
+\subsection{Choice of coefficients at size five}\label{bestcoeff}
+
+One use of the scale test is to improve the explicit lower bound.
+Retain the projections $P,Q$ of Corollary~\ref{five}, of ranks five
+and forty-nine. Multiplying both corners of the last block of
+$-86P+53Q$ by $t$ leaves its block diagonal unchanged. Write
+$s=t^2$ and let $q_0$ denote its original fourth-moment ratio.
+Write $J$ for the last coordinate block projection. For $X=xP+yQ$
+the scaled matrix is $X+(t-1)(JX+XJ-2JXJ)$. Since $DJ=JD=J$ and
+$JPJ=(5/54)J$, its square lies in the span of $D,P,J,JP+PJ,PJP$.
+Taking the trace of the square of that expression gives a quadratic
+in $s$. The reflected moment uses $x-2\mu,y-2\mu$ with the same $t$.
+The formal proof expands both polynomials exactly. Maximizing the
+reflected moment minus $q_0$ times the original moment yields
+\[
+ s=\frac{22421046151087}{22407394986025},\qquad
+ q_1=\frac{678881892386467255588224853}{116479805951137342008328533}>q_0 .
+\]
+This choice optimizes that difference. A larger ratio comes from
+adjusting the two coefficients instead.
+
+\begin{theorem}\label{bestlaw}
+Among the nonzero inputs $xP+yQ$, with complex $x,y$, the
+fourth-moment ratio is maximal precisely on the nonzero scalar
+multiples of
+\[
+ (b-49)P+(b+5)Q,\qquad b=\sqrt{\sqrt{238140}-245}.
+\]
+The maximum lies strictly between $5.828322718206$ and
+$5.828322718207$.
+\end{theorem}
+\begin{proof}
+If $x=y$ the ratio is one. Otherwise normalize $y-x=54$ by a
+common nonzero complex factor. Then $x=z-49$, $y=z+5$ for
+$z=t+iv$. The diagonal blocks of the input are $zE_i$, so reflection
+replaces $z$ by $-z$. Put
+\[
+ f(t,v)=\frac{5((t-49)^2+v^2)^2+49((t+5)^2+v^2)^2}{54}.
+\]
+The desired ratio is $f(-t,v)/f(t,v)$. The denominator is positive.
+Since $3b^4+1470b^2=534345$, direct expansion gives
+\begin{align*}
+ &f(-b,0)f(t,v)-f(-t,v)f(b,0)\\
+ &\quad=86240b\big[(t-b)^2((t+b)^2+2b^2+1470)
+            +2v^2(t^2+245)+v^4\big].
+\end{align*}
+This is nonnegative, with equality only at $t=b$, $v=0$.
+For the lower endpoint take $(x,y)=(-8851,5454)$, giving
+\[
+ \frac{8494092445275876178867}{1457381970072236756367}>q_1 .
+\]
+For the upper endpoint bisect $[15,16]$ ninety times using
+$(b^2+245)^2=238140$. If the resulting endpoints are $l,h$, the
+maximum is at most
+\[
+ \frac{5(h+49)^4+49(h-5)^4}{5(49-h)^4+49(l+5)^4}.
+\]
+Both decimal comparisons are checked by rational arithmetic.
+\end{proof}
+This optimizes the coefficients at the specified ranks. It does
+not give a global optimum at level five.
+
+\section{Verification and scope}\label{audit}
+This guide describes the proof library underlying the article and
+these notes. The combined statement in Section~\ref{contract} builds
+on \texttt{eleven\_twelve\_transition}. That library statement
+checks \eqref{chain} for both exponents and the unattained supremum
+at order twelve. The declarations \texttt{extend\_order} and
+\texttt{order\_mono} implement the isometry and comparison
+in \eqref{order}. In the original reader's file the comment above
+the scalar rate calculation describes that calculation alone.
+The later unconditional statements incorporate the ranks and the
+compression explicitly.
+
+\subsection{The upper limit and the gap}
+
+For exponent four, \texttt{fixed\_symbol} verifies Theorem~\ref{twelve-limit}
+for every $n\ge12$ and \texttt{escape\_cutoff} verifies
+Corollary~\ref{escape}. The declarations \texttt{level\_duality} and
+\texttt{fixed\_symbol\_dual} check the transfer to $4/3$ and the resulting
+theorem. The declaration \texttt{growing\_jumps} verifies
+Corollary~\ref{jumps}. The code constructs the cubic factor from the Gram spectral
+decomposition. Each level is defined as the supremum of the
+ratios of Schatten norms. A zero input contributes zero in Lean, which
+does not change this supremum at positive sizes. The formal upper bound
+uses Hermitian dilation, diagonalization of the diagonal blocks and a
+strict scalar-diagonal bound. For the lower bound,
+\texttt{sharp\_twelve} uses the projection iteration and
+\texttt{extend\_symbol} verifies the embedding into larger symbols.
+
+The declarations \texttt{two\_point\_deficit} and
+\texttt{rate\_of\_ranks} verify \eqref{deficit} and the scalar
+estimate from the rank hypotheses. Lean tracks the individual traces via
+\texttt{rank\_step} and factors each projection through $m$ columns
+with zero padding. The declarations \texttt{quantitative\_level} and
+\texttt{quantitative\_dual} verify Proposition~\ref{rate} for all
+the stated symbol orders and positive block sizes. The operator space
+identification uses the external lemma cited above.
+
+For the next estimates $a$ again denotes $\HS{H^2}$ as in the proof of Theorem~\ref{gap}. The Lean proof uses the same spectral argument
+and a variant of the final estimates with squared norms throughout.
+For clarity we give the constants used in that verification. The
+columns $B_i$ are padded with zeros, and $D_i$ acts by zero outside
+the corresponding block. Unused blocks are represented by zero
+projections. Put $Z=\sum_i\HS{S_i}^2$ and $Y_i=S_i-T_i$.
+The rectangular estimate, squared with $(x+y)^2\le2x^2+2y^2$, gives
+$e^2\le(2\alpha+2\alpha^2)\varepsilon^2\le264\varepsilon^2$.
+The upper estimate uses
+\[
+ 4Z\le5\sum_i\HS{T_i}^2+20\sum_i\HS{Y_i}^2
+ \le10\beta^2a^2+520e^2.
+\]
+Indeed $\sum_i\HS{Y_i}^2\le4e^2$ and
+$\HS{\sum_iY_i}^2\le11\sum_i\HS{Y_i}^2$.
+Expanding $\HS{400C_i^2-399LC_i}^2\ge0$ and summing gives
+\[
+ (4400-401\alpha)a^2\le400Z+159600e^2 .
+\]
+Since $10.898\le\alpha\le10.9$, these bounds imply
+$a^2\le12000e^2\le3168000\varepsilon^2$.
+Thus $a\le1800\varepsilon$ and
+$\md X\le 4096(a+\varepsilon)^2\le 14\cdot10^9\varepsilon^2$.
+The trace identity gives
+$(\sqrt2-1)(\Lambda{}\md X-\md{X-2EX})\ge72\varepsilon^2$.
+Using $\sqrt2-1\le1/2$ proves the stated gap, including the zero
+input in the undivided inequality.
+
+The declarations \texttt{matrix\_gap}, \texttt{level\_gap} and
+\texttt{dual\_gap} verify the estimate on arbitrary complex inputs
+and the two level norms. The declaration \texttt{separation} verifies
+Corollary~\ref{finite99} with the supremum over all positive levels on
+the smaller side. The declaration \texttt{threshold} verifies the
+equivalence between $n\ge12$ and equality of the supremum with
+$\sqrt{1+\sqrt2}$ at each exponent. These statements require no
+matrix inequalities as additional hypotheses.
+
+\subsection{Eleven blocks and the finite comparison}
+
+The module
+\texttt{SchurSpectralEleven} gives three ways to inspect the result.
+\begin{itemize}
+\item \texttt{eleven\_bound} checks the inequality for every complex input.
+\item \texttt{eleven\_formula} identifies the greatest fourth-power ratio.
+\item \texttt{eleven\_extremizers} checks both directions of equality.
+\end{itemize}
+The formal orbit sends the input to the witness. Inverting the two
+diagonal factors gives the convention in Theorem~\ref{eleven-scalar}. The
+corollary on vectors is verified in \texttt{vectorMaximum} and
+\texttt{vectorExtremizers}. See \texttt{elevenInterval} for the
+decimal bounds. We make no claim
+of historical priority.
+
+For Theorem~\ref{levels}, \texttt{joint\_contraction} uses the spectral
+generalized inverse of $K^2+G_+$, vanishing on its kernel.
+The declarations \texttt{one\_sided} and \texttt{variance\_bound}
+control the positive parts and the sum of squares. Columns are padded
+with zeros on the source complement. To avoid radicals in the trace
+calculation the variable $A$ in the code equals $O/\sqrt{10}$.
+The code uses $E(A^2)$ in place of $D$ and $Y+10A$ in place of
+$H$, scaling the latter by eleven. The input in the comparison is
+$X/\sqrt{10}$. The declaration \texttt{evaluate} reduces quadratic
+matrix expressions to the six cyclic words and \texttt{comparison}
+checks \eqref{blockcomp} with this scaling. Finally
+\texttt{sharp\_moment} treats arbitrary complex inputs,
+\texttt{all\_levels} checks the exact value at both exponents,
+and \texttt{supremum\_attained} checks attainment at level one.
+
+For Theorem~\ref{tracethreshold} see \texttt{two\_lines},
+\texttt{sum\_cost}, \texttt{centered}, \texttt{trace\_bound} and
+\texttt{trace\_54}. The matrix inequality in Corollary~\ref{supported}
+is checked by \texttt{block\_support} and its unitary special case
+by \texttt{four\_levels}. The construction \texttt{concreteFive} fixes the support and
+the two ranks. The declarations \texttt{smallSupport} and
+\texttt{supportedFive} give the two directions of the restricted
+threshold, including the isometric coordinates.
+
+For Theorem~\ref{nomix}, \texttt{no\_mixing} uses the intertwining
+identity directly, including the zero singular subspace. The
+declarations \texttt{one\_way} and \texttt{mixed\_blocks} give
+Theorem~\ref{oneway} and its application under the pinching hypothesis.
+Strictness for nonzero $Z$ follows from the displayed remainder.
+Theorem~\ref{twoway} is checked as \texttt{two\_way}. The corollary
+about opposite signs is verified as \texttt{either\_sign}.
+
+The declarations \texttt{family\_test} and \texttt{cut\_test}
+implement Theorem~\ref{profile}. The reduction to size four and
+the positive control are \texttt{through\_four} and \texttt{at\_five}.
+The proofs of Theorem~\ref{energycut} and Corollary~\ref{corecut}
+are \texttt{local\_bound}, \texttt{required\_energy} and
+\texttt{core\_extension}. The declarations \texttt{anyCut} and
+\texttt{transformedCore} verify the permutation and unitary consequences.
+
+For Theorem~\ref{bestlaw}, \texttt{best\_pair} and
+\texttt{pair\_unique} check the normalized scalar formula and
+its equality case. The declarations \texttt{complexPairs} and
+\texttt{pencilMaximum} treat nonzero pairs including $x=y$ and
+identify equality on the actual projections. See \texttt{fiveInterval}
+for the enclosure, and \texttt{cornerValues} and \texttt{cornerImprovement}
+for the rescaling, the strict increase and the optimal difference.
+
+\paragraph{Additional verification.}
+In Section~\ref{background}, \texttt{matrixAtoms} supplies the finite
+representation directly. For the integral route, \texttt{firstMoment},
+\texttt{integralSquare} and \texttt{minimumAtZero} take the indicated
+integrable representations as inputs. See \texttt{twoAtomEquality}
+for the equality example. In the Fourier comparison, \texttt{massEigen}
+identifies the sum of the $p$th powers of the singular values.
+The declarations \texttt{finiteComparison} and \texttt{transfer}
+give the two comparisons, equality of suprema and the equivalence
+of finite attainment. The code uses extended nonnegative real suprema
+so that a bound is unnecessary for the order argument.
+
+\paragraph{External inputs.}
+For the operator space interpretation see \cite[Lemma 3.1]{AG}.
+Its proof uses two formulas of Pisier. The first takes an infimum
+over factorizations. The second tests a matrix against pairs of
+contractions in the Schatten $2p$-norm. Both occur as hypotheses
+in \texttt{NormFormulas}.
+
+For maps that commute with left and right multiplication,
+\texttt{sameBounds} proves that the two sets of positive bounds agree.
+Taking infima gives \texttt{sameInduced}. The sign map is treated in
+\texttt{operatorLevel}. The norm formulas for the natural operator
+space structure are cited inputs. The finite matrix theorem is
+independent of them.

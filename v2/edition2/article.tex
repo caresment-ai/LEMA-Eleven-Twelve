@@ -1,0 +1,956 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{14,61,83}
+\definecolor{link}{RGB}{0,90,104}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\usepackage{fancyhdr}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{LEMA}\quad\textbar\quad Schatten classes}
+\fancyhead[R]{\small\color{ink}\shortname}
+\fancyfoot[L]{\footnotesize Second edition}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\off}{\operatorname{off}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\HS}[1]{\lVert #1\rVert_{\mathrm F}}
+\newcommand{\four}[1]{\lVert #1\rVert_4}
+\newcommand{\md}[1]{\operatorname{m}(#1)}
+\newcommand{\cb}{\mathrm{cb}}
+\author{Carmen Esteban \enspace{\small\href{https://orcid.org/0009-0009-8062-5492}{ORCID 0009-0009-8062-5492}}\\[2pt]\small LEMA \enspace$\cdot$\enspace Laboratorio Eficiente de Matem\'atica Avanzada}
+\date{\small Second edition\enspace$\cdot$\enspace Not peer reviewed}
+\newcommand{\shortname}{The eleven--twelve transition}
+\title{\color{ink}The Eleven--Twelve Transition in\\
+Schur Multiplier Amplifications\\[5pt]
+\large Diagonal reflection on Schatten classes}
+\hypersetup{pdftitle={The Eleven-Twelve Transition in Schur Multiplier Amplifications},
+pdfauthor={Carmen Esteban},pdfsubject={Diagonal reflection on Schatten classes},
+pdfkeywords={Schur multipliers, completely bounded norm, finite amplification, Schatten classes, Lean 4}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Does a fixed finite Schur multiplier attain its completely bounded
+norm at a finite amplification? For the map that reverses the signs
+of diagonal blocks, we exhibit a transition between eleven and twelve
+blocks at the dual exponents $4$ and $4/3$. With eleven blocks, every
+level has the same norm, which we determine exactly. With twelve or
+more blocks, each finite level has norm strictly below
+$\sqrt{1+\sqrt2}$, yet the fourth powers approach $3+2\sqrt2$ with
+error less than $250/m^4$ at block size $m$. Already twelve blocks
+of size five give a larger norm than eleven blocks of any size.
+The obstruction to equality is an irrational spectral multiplicity
+ratio. A recursion on projections approximates that ratio. A separate
+variance estimate gives the sharp bound at eleven. We supply a Lean
+proof of the finite matrix theorem at both exponents.
+\end{abstract}
+
+\section{The question and the result}\label{intro}
+
+Fix a square array of signs. Replace every entry of an input matrix
+by an $m$ by $m$ matrix, and let each sign act on its whole block.
+For each fixed $m$, a maximizing input exists by compactness.
+Can one choose $m$ so that no larger blocks improve the norm?
+In our example, changing the order of the sign array from eleven
+to twelve changes the answer.
+
+\paragraph{Conventions.}
+Write $S_p^d$ for complex $d$ by $d$ matrices with the Schatten $p$-norm
+$\|X\|_p=(\tr |X|^p)^{1/p}$, where $|X|=(X^*X)^{1/2}$ and
+$\tr$ is the unnormalized trace. For a symbol $A=(a_{ij})$ of size $n$ write
+\[
+  M_A^{(m)}(X)=(a_{ij}X_{ij})_{i,j=1}^n,\qquad
+  \nu_{p,m}(A)=\|M_A^{(m)}:S_p^{nm}\to S_p^{nm}\|,
+\]
+where the $X_{ij}$ are $m$ by $m$ blocks. Put
+$\nu_{p,\infty}(A)=\sup_{m\ge1}\nu_{p,m}(A)$.
+Equivalently, $\nu_{p,m}(A)$ is the supremum of
+$\|M_A^{(m)}X\|_p/\|X\|_p$ over $X\ne0$. All orders and levels
+in this article are positive integers. The subscript $\infty$ refers
+only to the supremum over levels.
+
+Our symbol $A_n$ has entries $1-2\delta_{ij}$. Thus
+$M_{A_n}^{(m)}=I-2E$, where $E$ retains each entire diagonal block
+and sets every other block to zero.
+For instance, an off-diagonal entry \emph{within} $X_{11}$ changes
+sign, while every entry of $X_{12}$ stays fixed.
+Write $T=I-2E$ when the order and level are understood.
+
+Let $a_{11}$ be the positive solution of $3a_{11}^4+60a_{11}^2=910$.
+Such a root exists between $3$ and $4$ and is unique by strict
+monotonicity on the positive half-line. Put
+\[
+ R=\frac{a_{11}(a_{11}^2+30)+90}{a_{11}(a_{11}^2+30)-90},
+ \qquad \Lambda=3+2\sqrt2.
+\]
+The denominator is positive since $a_{11}>3$. The constants $R$ and
+$\Lambda$ are fourth powers even when $p=4/3$.
+
+\begin{theorem}[The eleven--twelve transition]\label{transition}
+Let $p\in\{4,4/3\}$. For $1\le n\le11$ and every $m\ge1$,
+\begin{equation}\label{chain}
+ \nu_{p,m}(A_n)^4\le\nu_{p,m}(A_{11})^4
+ =R<5.828322<\nu_{p,5}(A_{12})^4 .
+\end{equation}
+For $n\ge12$ and every $m\ge1$,
+\[
+ \nu_{p,m}(A_n)<\nu_{p,\infty}(A_n)=\sqrt{1+\sqrt2},
+ \qquad 0<\Lambda-\nu_{p,m}(A_n)^4<250/m^4 .
+\]
+Thus $R$ is the sharp common fourth-power bound for orders at most
+eleven. Twelve is the first order in this family whose supremum in
+fourth powers equals $\Lambda$.
+\end{theorem}
+The decimal cut in \eqref{chain} is the exact rational $5828322/10^6$.
+In particular $\Lambda^{1/4}=\sqrt{1+\sqrt2}$ is a limit of finite
+level norms at order twelve. There is no finite level of that norm.
+
+\paragraph{Relation to the questions on amplification.}
+For $1\le p<\infty$,
+the natural operator space structure on $S_p^n$ gives
+\[
+  \nu_{p,m}(A)=
+  \|\operatorname{Id}_{M_m}\otimes M_A:
+     M_m(S_p^n)\longrightarrow M_m(S_p^n)\|
+\]
+by \cite[Lemma 3.1]{AG}. The tensor flip exchanges the order of the
+indices by a unitary permutation. The identity concerns the norms
+of the maps. The underlying norms on the two matrix spaces can differ.
+Taking the supremum gives $\nu_{p,\infty}(A)=\|M_A\|_{\cb}$.
+The distinction between the first level and the supremum was
+investigated computationally by Caspers and Wildschut \cite{CW}.
+Huang, Sukochev and Tomskova \cite{HST} exhibit a separation
+of ordinary and complete norms. Arhancet \cite{Arh} exhibits
+a strict increase at level two for $p=4$.
+Such an increase leaves open whether a later finite level is optimal.
+For symbols of growing order, Arhancet and Gonz\'alez-P\'erez
+\cite[Theorem 1.1]{AG} rule out a polynomial bound on a universal
+attaining level. For $A_{12}$ no finite
+level attains the supremum. Thus at each of our two exponents
+Question 9.1 of \cite[p.~24]{AG}, version 3, has a negative answer.
+A level working for all symbols of order twelve would work for
+$A_{12}$, so Question 9.2 also has a negative answer. We return to
+the first part of Question 9.3 in Section~\ref{consequences}.
+The infinite matrix in \cite[Theorem 1.1]{HTS} has infinite completely
+bounded norm. Our symbols have finite size and a finite supremum.
+
+\paragraph{How to read the proof.}
+Section~\ref{reductions} reduces both exponents to Hermitian inputs
+at exponent four. Section~\ref{twelve} determines the limiting
+constant and explains why equality requires an irrational proportion.
+There the ranks of twelve projections supply rational approximations
+with an explicit error. Section~\ref{blocksection} proves the sharp
+upper bound at eleven independently of this recursion.
+Section~\ref{compare} compares the two answers by a concrete matrix
+of size $60$ and completes the proof.
+
+Two questions lie beyond the result. Could some smaller order already
+fail to attain its own, smaller supremum? Can level four or lower at
+order twelve beat $R$ in fourth powers? Our level-five construction
+gives a sufficient size. The companion notes give partial results
+under extra hypotheses. The proof here is independent of those notes.
+
+\section{Two reductions at a fixed level}\label{reductions}
+
+We use the fourth moment $\md X=\tr((X^*X)^2)=\four X^4$
+and the Frobenius norm $\HS X=(\tr X^*X)^{1/2}$. For $p=4$ the
+fourth power of the norm of $T$ is the supremum of
+$\md{TX}/\md X$. We will use this quotient only at $p=4$.
+
+\subsection{Duality before the supremum}
+
+For the pairing $\langle X,Y\rangle=\tr(Y^*X)$, multiplication of
+each block by a real sign is self-adjoint. Thus for $T=M_{A_n}^{(m)}$
+finite-dimensional Schatten duality gives
+\[
+ \|T\|_{4\to4}=
+ \sup_{\|X\|_4\le1,\ \|Y\|_{4/3}\le1}|\tr(Y^*TX)|
+ =\sup_{\|Y\|_{4/3}\le1}\|TY\|_{4/3}.
+\]
+This holds before taking any supremum over $m$.
+To see directly why the duality works even for singular matrices,
+use the real part of this pairing.
+Write $J(X)=X(X^*X)$ and $(Y,Z)=\operatorname{Re}\tr(Y^*Z)$.
+Two Hilbert--Schmidt Cauchy--Schwarz inequalities give
+\begin{align*}
+ |(J(X),Z)|^2
+ &\le \four X^4\,\HS{X^*Z}^2,\\
+ \HS{X^*Z}^2&=\tr(XX^*ZZ^*)\le \four X^2\four Z^2.
+\end{align*}
+Equality in $(J(X),X)=\four X^4$ supplies a norming functional.
+Every matrix $Y$ admits a factorization $Y=J(A)$ with
+$\|Y\|_{4/3}=\four A^3$. Indeed, if $Y=U\operatorname{diag}(s_i)V^*$
+is a singular value decomposition, take
+$A=U\operatorname{diag}(s_i^{1/3})V^*$. This also works for zero
+singular values. Consequently $|(Y,Z)|\le\|Y\|_{4/3}\four Z$, with
+equality for $Z=A$. Also $\|J(X)\|_{4/3}=\four X^3$.
+For a fixed level, $(TY,Z)=(Y,TZ)$. A bound $C$ on $T$ at exponent
+four implies $|(TY,Z)|\le C\|Y\|_{4/3}\four Z$. Taking $Z$ from the
+factorization of $TY$ gives the dual bound. Conversely, taking
+$Y=J(TZ)$ in the same pairing gives the original bound from the dual one.
+The case of zero output is immediate in both directions.
+For example, when $TY\ne0$ and $TY=J(A)$, we get
+$\four A^4\le C\|Y\|_{4/3}\four A$. Division gives the desired bound
+on $\|TY\|_{4/3}$. Thus a single sequence of real numbers describes
+the two level norms. This argument does not identify their maximizing
+inputs.
+
+\subsection{Passing to Hermitian matrices}
+
+Given $X$, put
+\[
+ \widehat X=\begin{pmatrix}0&X\\X^*&0\end{pmatrix},\qquad
+ \widehat X^2=\begin{pmatrix}XX^*&0\\0&X^*X\end{pmatrix}.
+\]
+Pair the two copies of each block space. The new decomposition has
+the same number of blocks, now twice as large. Its pinching sends
+$\widehat X$ to $\widehat{EX}$. Cyclicity of the trace gives
+$\md{\widehat X}=2\md X$ and $\md{\widehat{TX}}=2\md{TX}$.
+Thus any strict or weak fourth-moment inequality proved for all
+Hermitian inputs and all block sizes transfers to every complex
+matrix. We will apply this reduction to upper bounds only.
+
+
+\section{An unattained limit from twelve blocks onwards}\label{twelve}
+
+\begin{theorem}\label{twelve-limit}
+For $n\ge12$, $p\in\{4,4/3\}$ and every positive integer $m$,
+\[
+   \nu_{p,m}(A_n)<\nu_{p,\infty}(A_n)=\sqrt{1+\sqrt2}.
+\]
+\end{theorem}
+
+\subsection{A strict inequality in every finite dimension}
+
+\begin{lemma}\label{strict}
+If $X\ne0$ then $\md{X-2EX}<\Lambda{}\,\md X$.
+\end{lemma}
+\begin{proof}
+Let $F_i$ be the orthogonal projections onto the block spaces,
+so that $EX=\sum_iF_iXF_i$. The proof works in any finite orthogonal
+decomposition. By Section~\ref{reductions} we may take $X=X^*$.
+Write $D=EX$, $O=X-D$ and $s=\sqrt2$. Since $D^3$ is block
+diagonal, $\tr(OD^3)=\tr((EO)D^3)=0$. We claim
+\begin{align}
+ &\tfrac12\big[(1+s)\md{O+D}+(1-s)\md{O-D}\big]\notag\\
+ &\quad=\HS{O^2-D^2+s(OD+DO)}^2+\HS{OD-DO}^2. \label{sos}
+\end{align}
+For clarity, let $A=O^2-D^2$ and $B=OD+DO$. The three terms
+in $\HS{A+sB}^2$ are
+\begin{align*}
+ \tr A^2&=\tr(O^4+D^4-2O^2D^2),\\
+ 2s\tr(AB)&=4s\tr(O^3D),\\
+ s^2\tr B^2&=4\tr(O^2D^2+ODOD).
+\end{align*}
+The commutator is skew-Hermitian, so its squared norm is
+$2\tr(O^2D^2-ODOD)$. Adding gives the expansion of the left
+side of \eqref{sos} by cyclicity. Since $(1+s)/(s-1)=\Lambda$,
+this proves the weak inequality.
+
+Suppose equality holds. Both squares vanish, giving
+$OD=DO$ and $O^2-D^2+2sOD=0$. Let $P_d$ be the spectral projection
+of $D$ for an eigenvalue $d$. It is block diagonal, so
+\[
+  \tr(P_d O)=\tr(P_d E(O))=0.
+\]
+Commutation makes $\operatorname{ran}P_d$ invariant under $O$.
+Thus the displayed trace is the trace of the restriction. For $d\ne0$
+the restriction of $O/d$ satisfies $z^2+2sz-1=0$. Its two possible
+eigenvalues $-s+\sqrt3$ and $-s-\sqrt3$ have integer multiplicities
+$r,t\ge0$. The trace condition would give
+\[
+    \frac{r-t}{r+t}=\sqrt{\frac23}.
+\]
+The left side is rational because $r+t=\operatorname{rank}P_d>0$.
+The right side is irrational. Thus $D=0$, and $O^2=0$ forces $O=0$
+by self-adjointness, contrary to $X\ne0$.
+\end{proof}
+
+Maximize $\md{TX}$ on the compact sphere $\md X=1$ for each
+fixed pair $(n,m)$. The lemma gives a strict upper bound there. The
+argument supplies no common positive gap as $m$ grows.
+
+\subsection{Which proportion must be approximated?}
+
+The calculation suggests how to approach equality. Normalize the
+diagonal part to the identity on the active space of a trial input.
+The smaller root for $O$ must occupy the proportion
+\[
+ q_*=\frac12\left(1-\sqrt{2/3}\right)
+     =\frac{\sqrt3-\sqrt2}{2\sqrt3}.
+\]
+With $x=1-\sqrt2-\sqrt3$ and $y=1-\sqrt2+\sqrt3$, this says
+$q_*x+(1-q_*)y=1$. The hard constraint on a matrix analogue is
+that \emph{each} diagonal block must give the required mean.
+Controlling the total trace alone would be insufficient.
+
+\subsection{Twelve projections and two complements}
+
+Every projection below is a self-adjoint idempotent. Distinct
+projections in the same family need not be mutually orthogonal.
+Scalar sums of projections and their transformations are classical
+\cite{KRS,Sam}. On the support, the step below takes a Naimark
+complement followed by a spatial complement, as in
+\cite[Theorems 2.5 and 2.6]{BLR}. We give the block matrices explicitly
+because the reflected fourth moments depend on the diagonal blocks
+of the intermediate projection.
+
+\begin{lemma}\label{step}
+Let $E_1,\ldots,E_{12}$ be projections on $\C^m$ such that
+$\sum_i E_i=\alpha S$ for a nonzero projection $S$, with $\alpha>1$.
+Set $q=1/\alpha$. On $(\C^m)^{12}$ put
+\[
+  D=\diag(E_1,\ldots,E_{12}),\qquad
+  P=(qE_iE_j)_{ij},\qquad Q=D-P .
+\]
+Then $P,Q$ are orthogonal projections and
+\[
+ P_{ii}=qE_i,\quad Q_{ii}=(1-q)E_i,\quad
+ \tr P=q\tr D,\quad \tr Q=(1-q)\tr D.
+\]
+There are twelve projections on this larger space with sum
+$(12-1/(1-q))Q$.
+\end{lemma}
+\begin{proof}
+For $z\in\ker S$ we have $\sum_i\|E_i z\|^2=\alpha\langle Sz,z\rangle=0$.
+Thus $E_iS=SE_i=E_i$.
+It follows that $(P^2)_{ij}=q^2 E_i(\sum_k E_k)E_j=qE_iE_j$ and
+$DP=PD=P=P^*$. This proves the projection and trace identities. In particular $\tr Q=(1-q)\tr D>0$.
+Let $F_i$ be coordinate projection onto the $i$th block. Then
+$F_iQF_i=(1-q)F_iD$. Since $DQ=Q$, we obtain
+\[
+ B_i=QF_iQ,\qquad B_i^2=(1-q)B_i,\qquad \sum_i B_i=Q.
+\]
+Since $QB_i=B_iQ=B_i$, the operators $B_i/(1-q)$ are projections
+dominated by $Q$. Their complements in the range of $Q$ are the required
+projections $Q-B_i/(1-q)$. Summing gives $(12-1/(1-q))Q$.
+\end{proof}
+Start with $m=1$ and all $E_i=1$. At step $j$ the ambient block size
+is $12^j$ and
+\[
+  \alpha_0=12,\qquad \alpha_{j+1}=12-\frac{\alpha_j}{\alpha_j-1}.
+\]
+Let $\lambda=6+2\sqrt6$, the larger root of $z^2-12z+12=0$.
+For $z\ge\lambda$ we have
+\[
+  12-\frac z{z-1}-\lambda
+   =\frac{z-\lambda}{(z-1)(\lambda-1)}
+   \le \frac{z-\lambda}{(\lambda-1)^2}.
+\]
+Since $\alpha_0>\lambda>2$, induction gives
+$\alpha_j>\lambda$ for every finite $j$ and geometric convergence
+from above. In particular $q_j=1/\alpha_j$ increases strictly to
+$q_*=1/\lambda$. One can see where twelve enters by solving for
+the number $n$ in $\lambda=n-\lambda/(\lambda-1)$. The required
+number is $\lambda^2/(\lambda-1)=12$. This explains the construction.
+Proving the obstruction at eleven will require a separate estimate.
+Here $\lambda$ is the upper endpoint of the interval for twelve
+projections in \cite{KRS}. We use only finite approximants.
+
+\subsection{Realizing the two-point distribution}
+
+For any $q\in[0,1]$ write $L_q(x,y)=qx^4+(1-q)y^4$ and
+$\mu_q=qx+(1-q)y$. For the matrix construction, set $q=q_j$
+and take $X=xP+yQ$ in Lemma~\ref{step}.
+Its diagonal blocks are $\mu_q E_i$. Thus
+\[
+   EX=\mu_q D,\qquad TX=(x-2\mu_q)P+(y-2\mu_q)Q .
+\]
+Orthogonality and the trace identities of the lemma give
+\[
+ \frac{\md X}{\tr D}=L_q(x,y),\qquad
+ \frac{\md{TX}}{\tr D}=L_q(x-2\mu_q,y-2\mu_q).
+\]
+On the kernel of $D$ both matrices vanish.
+
+Put $v_\pm=\sqrt2\pm\sqrt3$, $x=1-v_+$ and $y=1-v_-$.
+At $q_*$ we have $q_*v_++(1-q_*)v_-=0$ and $\mu_{q_*}=1$.
+For $v\in\{v_+,v_-\}$ the relation $v^2=2\sqrt2\,v+1$ gives
+\[
+ (1+v)^4-\Lambda{}(1-v)^4=(32+16\sqrt2)v.
+\]
+Taking the weighted mean shows that the ratio of the two moments at
+$q_*$ is $\Lambda$. Both $x$ and $y$ are nonzero, so $L_q(x,y)$
+is positive throughout $[0,1]$. The quotient is therefore continuous
+at $q_*$ and converges to $\Lambda$ along $q_j$.
+For example $\alpha_1=120/11$ and $\alpha_2=1188/109$.
+Only the ancillary space grows. The symbol stays fixed.
+
+\begin{proof}[Conclusion of Theorem~\ref{twelve-limit}]
+The construction gives the lower bound for $n=12$ at exponent four.
+Embedding $X$ as the first twelve block rows and columns and putting
+zero elsewhere preserves its nonzero singular values and intertwines
+the reflections. This gives the same lower bound for every $n\ge12$.
+Lemma~\ref{strict} and compactness give strictness at every finite level.
+Section~\ref{reductions} transfers both statements to exponent $4/3$.
+\end{proof}
+
+\subsection{How quickly do the levels approach the limit?}
+
+\begin{proposition}\label{rate}
+For $n\ge12$, $p=4$ or $4/3$, and every integer $m\ge1$,
+\[
+  0<\Lambda{}-\nu_{p,m}(A_n)^4 < 250/m^4 .
+\]
+This is a one-sided estimate. We do not assert an optimal exponent.
+\end{proposition}
+The power four has two sources. Rank arithmetic makes the probability
+error quadratic in the reciprocal block size. The loss of the quotient
+has a double zero in that error.
+\begin{proof}
+Write $d_j=\operatorname{rank} S$ and $r_j=\operatorname{rank} E_i$,
+independent of $i$ by induction. At the initial step $d_0=r_0=1$.
+At each step $\tr P=d_j$ and $\tr Q=12r_j-d_j$.
+Since $\tr B_i=(1-q_j)r_j$, the next projections have ranks
+\[
+ d_{j+1}=12r_j-d_j,\qquad r_{j+1}=11r_j-d_j .
+\]
+Put $N_j=12r_j$. Direct substitution gives
+$N_j^2-12N_jd_j+12d_j^2=12$ at every step. Indeed
+$(N_{j+1},d_{j+1})=(11N_j-12d_j,N_j-d_j)$ preserves this
+quadratic form and $(N_0,d_0)=(12,1)$. Taking the trace of
+$\sum_i E_i=\alpha_j S$ shows that
+$q=d_j/N_j=q_j$. Put $c=q_*$. We have $1/12\le q<c<1/10$.
+Subtracting the identity $1-12c+12c^2=0$ from its counterpart at $q$
+and dividing by $12$ gives
+\[
+ 144 r_j^2(c-q)(1-c-q)=1,\qquad
+ 0< r_j^2(c-q)<5/576 .
+\]
+Here $1-c-q>4/5$. Also $r_{j+1}/r_j=11-12q$ belongs to $(9,10]$.
+For any $m\ge1$ choose $j$ so that $r_j\le m<r_{j+1}$. Then
+\begin{equation}\label{sizes}
+ 0<m^2(c-q)<125/144 .
+\end{equation}
+
+\emph{Why the rank controls the level.}
+The witness $X=xP+yQ$ satisfies $DXD=X$. For each $i$ choose an
+isometry $V_i$ from $\C^{r_j}$ onto the range of $E_i$ and put
+$V=\bigoplus_i V_i$. Then $VV^*=D$ and
+$X=V(V^*XV)V^*$. Compression by $V$ commutes with retaining the
+diagonal blocks. It preserves the nonzero singular values of both
+$X$ and its reflection, since both are supported on $D$. Extending
+each compressed block by zeros realizes the same ratio at level $m$.
+
+\emph{The fourth-power loss.}
+We now compute the deficit exactly. Put $s=\sqrt2$, $u=\sqrt3$.
+Let $w$ take values $x=1-s-u$ and $y=1-s+u$ with probabilities
+$q$ and $1-q$. Set $z=\mathbb E w=1+2u(c-q)$, $L=\mathbb E w^4$
+and $L'=\mathbb E(w-2z)^4$. Both values satisfy $w^2=(2-2s)w+2s$.
+Multiplication by $w$ and taking expectations in succession gives
+\begin{align*}
+ \mathbb E w^2&=(2-2s)z+2s,\\
+ \mathbb E w^3&=(12-6s)z+4s-8,\\
+ L&=24(s-1)+(40-32s)z .
+\end{align*}
+Expanding $L'=L-8z\mathbb E w^3+24z^2\mathbb E w^2-16z^4$ yields
+\begin{equation}\label{deficit}
+ \Lambda{}L-L'=16(z-1)^2\big(z^2+(3s-1)z+3\big).
+\end{equation}
+The rational bounds $707/500<s<283/200$ and $u<87/50$ follow
+by squaring. Hence $1\le z\le1-s+5u/6<26/25$. Substitution gives
+$L>22/5$ and $z^2+(3s-1)z+3<15/2$. As $(z-1)^2=12(c-q)^2$,
+\eqref{sizes} and \eqref{deficit} imply
+\[
+ 0<m^4(\Lambda{}-L'/L)
+ <\frac{192\cdot(15/2)}{22/5}\left(\frac{125}{144}\right)^2<250.
+\]
+At exponent four, $\nu_{4,m}(A_n)^4\ge L'/L$ by the construction
+and zero extension. Strictness follows from Theorem~\ref{twelve-limit}.
+The same estimate holds at exponent $4/3$ by the levelwise duality above.
+\end{proof}
+
+\section{Eleven blocks at every finite level}\label{blocksection}
+
+The argument with irrational multiplicities rules out equality at
+each finite level. It does not rule out a sequence approaching
+$\Lambda$. With eleven blocks we need an upper bound uniform in $m$.
+We find the candidate at $m=1$ and prove it for all $m$ by estimating
+the variance of eleven block columns.
+
+\begin{theorem}\label{levels}
+For every positive integer $m$ let $E$ retain the eleven diagonal
+$m\times m$ blocks and let $T_m=I-2E$. With $R$ as in
+Theorem~\ref{transition}, for $p=4$ and $p=4/3$ we have
+\[
+  \|T_m:S_p^{11m}\longrightarrow S_p^{11m}\|^4=R .
+\]
+In particular the supremum of the level norms is attained at level one.
+\end{theorem}
+
+\subsection{The candidate and the lower bound}
+Write $a=a_{11}$. Let $W$ have diagonal entries $-a$ and all
+other entries $1$. Thus $W$ is the all-ones matrix minus $(1+a)I$.
+Both $W$ and $TW$
+are real symmetric. Their eigenvalues on the constant vector are
+$10-a$ and $10+a$, respectively. On its orthogonal complement the
+eigenvalues are $-1-a$ and $a-1$. Consequently
+\[
+ \frac{\md{TW}}{\md W}
+ =\frac{(10+a)^4+10(a-1)^4}{(10-a)^4+10(a+1)^4}
+ =\frac{910+360a+60a^2+a^4}{910-360a+60a^2+a^4}=R,
+\]
+where the last equality uses $910=3a^4+60a^2$.
+To find the parameter, replace $a$ by a variable $b>0$
+in the last fraction before $R$. Its denominator is positive by the
+moment formula. Differentiating gives a derivative with the sign
+of $910-60b^2-3b^4$. Its unique positive zero is $a$.
+For general $m$ the input $W\otimes I_m$ multiplies each moment
+by $m$ and has the same quotient. Section~\ref{reductions} gives
+the same lower bound for the dual norm.
+
+\subsection{What the upper bound requires}
+
+By the Hermitian dilation of Section~\ref{reductions} it suffices to
+bound Hermitian inputs with arbitrary block size.
+Write $X=O-\sqrt t\,Y$ with $EO=0$, $EY=Y$ and $t=a^2/10$.
+Both $O$ and $Y$ are Hermitian. No sign assumption on $Y$ is needed.
+In this section put $D=E(O^2)$ and define
+\[
+\begin{aligned}
+ P&=\tr O^4,\qquad E_2=\tr D^2,\qquad \Delta=\tfrac{91}{10}E_2-P,\\
+ Z&=\HS{D-Y^2}^2,\qquad J=\HS{YO-OY}^2,\\
+ U&=\HS{O^2-D-\tfrac{9}{2\sqrt{10}}(YO+OY)}^2,\qquad N=Z+U+J .
+\end{aligned}
+\]
+The normalization makes the three squares vanish on $W\otimes I_m$.
+Indeed $Y=\sqrt{10}\,I$, $D=10I$, and $O^2=10I+9O$ for that
+input. The term involving $\Delta$ in the next calculation can be negative.
+
+Put
+\[
+ K=(t+3)/2,\qquad u=2a/9,\qquad v=Ku,\qquad\gamma=1-Ku^2 .
+\]
+Since $30t^2+60t-91=0$ we have $\gamma=10(t^2-1)/81$ and
+$1.0083<t<1.0084$. Thus $0<\gamma<0.0021$, $K>2$ and
+$v=a(a^2+30)/90>1$. We claim
+\begin{equation}\label{blockcomp}
+ \frac{(1+v)\md X+(1-v)\md{T_mX}}2
+ =t^2 Z+(K-1)tJ+Ku^2 U-\gamma\Delta .
+\end{equation}
+Here and below the four additional traces are
+\[
+ Q=\tr Y^4,\qquad M_0=\tr O^2Y^2,\qquad
+ B_0=\tr OYOY,\qquad C_0=\tr O^3Y .
+\]
+To verify the identity, first expand the three squares. Since $D$
+is block diagonal and $EO=0$, we have $\tr DY^2=M_0$,
+$\tr DO^2=E_2$ and $\tr D(YO+OY)=0$. Thus
+\begin{align*}
+ Z&=E_2-2M_0+Q,\qquad J=2M_0-2B_0,\\
+ U&=P-E_2-\frac{18}{\sqrt{10}}C_0+\frac{81}{20}(M_0+B_0).
+\end{align*}
+The left side of \eqref{blockcomp} expands to
+$P+t^2Q+4tM_0+2tB_0-4v\sqrt{t}C_0$ since $\tr OY^3=0$.
+On the right the coefficient of $E_2$ is
+$t^2-Ku^2-91\gamma/10=0$. The coefficient of $C_0$ is
+$-18Ku^2/\sqrt{10}=-4v\sqrt t$. Those of $M_0,B_0$ reduce to
+$4t,2t$ by $81u^2/20=2t$. The coefficients of $P,Q$ are
+$Ku^2+\gamma=1$ and $t^2$.
+
+Now $t^2$ and $(K-1)t$ exceed one, and $Ku^2=1-\gamma$.
+Thus the three squares contribute at least $(1-\gamma)N$.
+It suffices to prove $\Delta\le445N$, since $446\gamma<1$.
+To do this we will represent $\Delta$ in terms of a sum of squared
+differences from a common block-column average. The next lemma
+bounds the positive parts of these differences.
+
+\subsection{Controlling the positive part}
+
+Write $S_+$ and $S_-$ for the positive and negative parts of a
+Hermitian matrix, so $S=S_+-S_-$ and $S_+S_-=0$. We continue to use
+the Frobenius norm. The proof requires no inverse.
+
+\begin{lemma}\label{column}
+Let $B$ map a finite-dimensional source to a target. Let $K$ and $H$
+be Hermitian on the source and target respectively, and put
+$F=HB-BK$, $G=B^*B-K^2$. Then
+\[
+ \HS{(BB^*-H^2)_+}^2\le3\HS G^2+12\HS F^2 .
+\]
+\end{lemma}
+\begin{proof}
+Put $C=G_+^{1/2}$ and let $L$ be the row operator $[K\ \ C]$.
+As $B^*B\le K^2+G_+=LL^*$, the map $L^*x\mapsto Bx$ is
+well-defined and contractive. Extend it by zero on the orthogonal
+complement of the range of $L^*$. Its adjoint is a column of maps
+$V,W_0$ from the target to the source with
+\[
+ B^*=KV+CW_0,\qquad V^*V+W_0^*W_0\le I .
+\]
+Expanding $(H-BV)^*(H-BV)$ gives the identity
+\begin{align*}
+ BB^*-H^2+(H-BV)^*(H-BV)
+  &= (B^*-KV)^*(B^*-KV)+V^*GV-FV-V^*F^*\\
+  &= W_0^*G_+W_0+V^*GV-FV-V^*F^* .
+\end{align*}
+Take the trace against $Y_0=(BB^*-H^2)_+$. The left side is at
+least $\HS{Y_0}^2$, by orthogonality of the two parts and positivity
+of the trace of a product of positive matrices. Moreover
+\begin{align*}
+ \HS{VY_0V^*}^2+\HS{W_0Y_0W_0^*}^2
+ &\le\HS{Y_0V^*}^2+\HS{Y_0W_0^*}^2\\
+ &=\tr\big(Y_0^2(V^*V+W_0^*W_0)\big)\le\HS{Y_0}^2 .
+\end{align*}
+Use trace Cauchy--Schwarz, $\HS{G_+}\le\HS G$ and
+$\HS{FV}\le\HS F$. If $Y_0\ne0$, division gives
+$\HS{Y_0}\le\sqrt2\,\HS G+2\HS F$. The case $Y_0=0$ is immediate.
+Apply $(x+y)^2\le(3/2)x^2+3y^2$ with $x=\sqrt2\,\HS G$ and $y=2\HS F$.
+\end{proof}
+
+\subsection{A variance bound independent of the block size}
+
+\begin{lemma}\label{blockvar}
+One has $\Delta\le445N$.
+\end{lemma}
+\begin{proof}
+Set $H=(Y+\sqrt{10}O)/11$. For the isometric inclusion $I_i$ of
+block $i$ define
+\[
+ \begin{aligned}
+ B_i&=\sqrt{11}H I_i,\quad K_i=I_i^*YI_i,\quad S_i=B_iB_i^*-H^2,\\
+ F_i&=HB_i-B_iK_i,\qquad G_i=B_i^*B_i-K_i^2 .
+ \end{aligned}
+\]
+The $B_i$ are maps from one block to the full space. The average
+of $B_iB_i^*$ is $H^2$ because $\sum_i I_i I_i^*=I$.
+Since $\sum_i S_i=0$, the sums of the two parts are equal. Thus
+\[
+ \sum_i\HS{(S_i)_-}^2\le\HS{\sum_i(S_i)_-}^2
+ =\HS{\sum_i(S_i)_+}^2\le11\sum_i\HS{(S_i)_+}^2 .
+\]
+The first inequality uses nonnegativity of the cross traces. The
+last inequality uses the number of blocks. Orthogonality of the
+parts and Lemma~\ref{column} give
+\[
+ L_2:=\sum_i\HS{S_i}^2\le12\sum_i\HS{(S_i)_+}^2
+ \le12\left(3\sum_i\HS{G_i}^2+12\sum_i\HS{F_i}^2\right).
+\]
+Here $G_i=(10/11)I_i^*(D-Y^2)I_i$ and
+$F_i=\sqrt{11}(H^2-HY)I_i$. In the expansion
+\[
+ H^2-HY=\frac{10}{121}
+ \left[(D-Y^2)+\left(O^2-D-\frac9{2\sqrt{10}}(YO+OY)\right)
+       +\frac{11}{2\sqrt{10}}(YO-OY)\right]
+\]
+the three summands are block diagonal Hermitian, block off-diagonal
+Hermitian and skew-Hermitian respectively. They are orthogonal for
+the real trace inner product. It follows that
+\begin{equation}\label{estimateL}
+ L_2\le12\left(\frac{300}{121}Z+
+       \frac{1200}{1331}\left(Z+U+\frac{121}{40}J\right)\right)
+ \le12\cdot\frac{17}{5}N .
+\end{equation}
+
+The link with the remainder is the identity
+\begin{equation}\label{linkL}
+ 1331 L_2=\frac{1100}{9}\Delta+10Z+\frac{200}{9}U+55J .
+\end{equation}
+To check it, expand the sum of $\tr S_i^2$.
+The cross terms use $\sum_iB_iB_i^*=11H^2$. For the quartic terms,
+$B_i^*B_i=11I_i^*H^2 I_i$ and
+$\tr((B_iB_i^*)^2)=\tr((B_i^*B_i)^2)$. Hence
+\begin{align*}
+ L_2 &=121\HS{E(H^2)}^2-11\HS{H^2}^2,\\
+ 121E(H^2)&=Y^2+10D,\\
+ 11^4\tr H^4&=Q+40M_0+20B_0+100P+40\sqrt{10}C_0 .
+\end{align*}
+In the third line the four words with one $O$ vanish under the
+trace. The six words with two $O$'s split into four cyclic copies
+of $O^2Y^2$ and two of $OYOY$. Substituting these identities gives
+\[
+ 1331L_2=10Q+180M_0-20B_0+1100E_2-100P-40\sqrt{10}C_0 .
+\]
+The formulas for $Z,J,U$ above now give \eqref{linkL}. Dropping its last three
+nonnegative terms and using \eqref{estimateL} gives
+\[
+ \Delta\le\frac{9\cdot1331}{1100}\cdot12\cdot\frac{17}{5}N
+ \le445N .
+\]
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{levels}]
+Lemma~\ref{blockvar} makes the right side of \eqref{blockcomp}
+at least $(1-446\gamma)N\ge0$. Since $v>1$, rearrangement yields
+\[
+   \md{T_mX}\le\frac{1+v}{v-1}\md X=R\,\md X.
+\]
+Use the two reductions and the lower bound from $W\otimes I_m$.
+\end{proof}
+
+\section{One finite level separates the two ranges}\label{compare}
+
+For $n\le k$, the map
+$X\mapsto X\oplus0_{(k-n)m}$ preserves every nonzero singular value
+and intertwines the reflections at orders $n$ and $k$. Consequently
+\begin{equation}\label{order}
+ \nu_{p,m}(A_n)\le\nu_{p,m}(A_k).
+\end{equation}
+By Theorem~\ref{levels}, the maximum over $1\le n\le11$ at each
+positive level is exactly $R^{1/4}$. It remains to cross this
+particular value.
+Instead of iterating twelve identical projections until the
+quotient is close to $\Lambda$, we choose a family whose support
+already has the desired size after one step.
+
+\paragraph{The level-five witness.}
+
+\begin{corollary}\label{five}
+For the diagonal sign symbol at orders eleven and twelve,
+at $p=4$ and $p=4/3$, we have
+\[
+ \left(\sup_{m\ge1}\nu_{p,m}(A_{11})\right)^4
+  <5.828322<\nu_{p,5}(A_{12})^4 .
+\]
+\end{corollary}
+\begin{proof}
+At $b=3.1753992$ we have $3b^4+60b^2<910$. Hence $a>b$ and
+the decreasing formula for $R$ gives $R<5.828322$ by substitution.
+Indeed $a>b>3$ and $z\mapsto(z+90)/(z-90)$ decreases on
+$(90,\infty)$. Both comparisons reduce to integer arithmetic by
+clearing the positive denominators.
+
+Let $V$ be the sum-zero subspace of $\C^6$ and put
+$u_i=e_i-\tfrac16\mathbf 1$ for $1\le i\le6$. On $V$ take the six
+projections $E_i=I-\tfrac65u_i u_i^*$ and six further copies of $I$.
+Each $u_i$ has squared norm $5/6$, so $\tfrac65u_i u_i^*$ is the
+orthogonal projection onto its span. The $u_i$ are the projections
+of the coordinate vectors onto $V$.
+As $\sum_i u_i u_i^*=I_V$ over the first six indices,
+$\sum_{i=1}^{12}E_i=(54/5)I_V$. Put $q=5/54$,
+$D=\diag(E_i)$, $P=(qE_i E_j)_{ij}$ and $Q=D-P$.
+The sum identity gives $P^2=P=P^*$ and $DP=PD=P$.
+Thus $P,Q$ are orthogonal projections of ranks $5,49$ since
+$\tr D=54$ and $\tr P=q\tr D$.
+Use $X=-86P+53Q$ on $V^{12}$. Its block diagonal is
+$\mu D$, with $\mu=-86q+53(1-q)$. If $T$ changes the signs of
+the twelve diagonal blocks, then
+\[
+ \begin{aligned}
+ \frac{\md{TX}}{\md X}&=
+ \frac{5(-86-2\mu)^4+49(53-2\mu)^4}{5\cdot86^4+49\cdot53^4}
+ \\
+ & =\frac{75730247446207}{12993489345267}>5.828322 .
+ \end{aligned}
+\]
+Use level duality for $p=4/3$. This proves sufficiency of size five.
+\end{proof}
+
+The formal construction starts with six identities and six zeros
+in dimension one. In the first complement step the range is the
+sum-zero space on the first six coordinates. The resulting projections
+have ranks four or five and the compression lemma preserves both
+moments. This gives the same rational quotient.
+
+\begin{proof}[Proof of Theorem~\ref{transition}]
+Apply \eqref{order} at $k=11$ and Theorem~\ref{levels} at the given
+$m$. Corollary~\ref{five} then proves \eqref{chain}, including the
+strict comparison with level five of order twelve. Theorem~\ref{twelve-limit}
+and Proposition~\ref{rate} give the supremum, strictness and rate for
+every $n\ge12$. Since $R<5.828322<\Lambda$, the threshold follows.
+\end{proof}
+
+\section{Consequences for exact detection}\label{consequences}
+
+A strict inequality at each level has a stronger consequence than
+a single improvement over level one. Any prescribed finite list
+of levels can be beaten while the symbol stays fixed.
+
+\begin{corollary}\label{escape}
+Under the hypotheses of Theorem~\ref{twelve-limit}, fix an integer $M\ge1$
+and any real $c<\sqrt{1+\sqrt2}$. There is a finite $k>M$ such that
+\[
+  \nu_{p,k}(A_n) >
+  \max\{c,\nu_{p,1}(A_n),\ldots,\nu_{p,M}(A_n)\}.
+\]
+\end{corollary}
+\begin{proof}
+The maximum of this finite list is strictly below the supremum.
+Some level must exceed that maximum, and its index must exceed $M$.
+This does not prescribe the next index or claim strict growth
+between consecutive levels.
+\end{proof}
+
+\begin{corollary}\label{jumps}
+Let $n_j=12+j$ for integers $j\ge0$. There are integers $m_j>1$
+such that, simultaneously for $p=4$ and $p=4/3$,
+\[
+ \nu_{p,m_j}(A_{n_j})>\nu_{p,m_j-1}(A_{n_j}),\qquad
+ \frac{\log m_j}{\sqrt{n_j}}\longrightarrow\infty .
+\]
+\end{corollary}
+\begin{proof}
+Fix $n\ge12$ and any positive integer $M$. If no strict increase
+occurred from $k-1$ to $k$ for $k>M$, the tail would be bounded by
+$\nu_{4,M}(A_n)$, contradicting Corollary~\ref{escape}.
+For each $j$ choose $M>\exp(j\sqrt{n_j})$ and let $m_j$ be the first
+such increase above $M$ for $A_{n_j}$. The normalized logarithm
+exceeds $j$. Levelwise duality gives the same indices for $4/3$.
+\end{proof}
+This answers the existence part of Question 9.3 of \cite[p.~24]{AG}
+at these exponents. The construction is existential. The size of the jumps and upper
+bounds under extra hypotheses remain separate questions.
+
+\section{What the formal proof establishes}\label{contract}
+
+The file \texttt{edition2/Article.lean} uses the namespace
+\texttt{LEMA.EditionTwo}. Its short statements give the following
+route through the formal proof.
+\begin{itemize}
+\item Begin with \texttt{article}. It gives a unique positive root,
+levelwise duality and the two instances of \texttt{Conclusions}.
+The finite comparison and the error estimate use fourth powers.
+The supremum, strictness and escape statements use norms.
+Expanding the definition shows \eqref{chain}, the least upper
+bound, strictness, the error estimate, the threshold in $n$ and
+escape from each finite list.
+\item The statement \texttt{finiteEleven} gives attainment at
+level one. The statement \texttt{five} proves existence of a
+level-five input at order twelve with the displayed quotient.
+\item For every $n\ge12$, \texttt{noLevel} rules out attainment
+at any finite level.
+In \texttt{questions}, the same sign matrix refutes both orders of
+quantifiers in Questions 9.1 and 9.2. The statement \texttt{jumps}
+gives the sequence in Corollary~\ref{jumps}.
+\end{itemize}
+
+\paragraph{The objects.}
+The matrix indices are pairs in $\{0,\ldots,n-1\}\times
+\{0,\ldots,m-1\}$. The first coordinate determines the sign.
+The declaration \texttt{signs\_match} connects this entrywise definition
+to the block implementation. The identity \texttt{fourthMoment}
+uses the real part of the unnormalized trace. In \texttt{dualMoment},
+the eigenvalues of $X^*X$ are the squared singular values, so
+the norm is $(\sum_i\lambda_i^{2/3})^{3/4}$. Lean assigns the zero
+input quotient zero. This preserves the supremum because the nonzero
+inputs form a nonempty set and all their quotients are nonnegative.
+More directly, \texttt{operatorBounds} identifies the nonnegative
+upper bounds of each level with the constants in the corresponding
+inequality for every input, including zero.
+
+\paragraph{Scope.}
+The formal proof establishes the finite matrix conclusions for all
+the stated dimensions. It sometimes uses different intermediate
+arguments, for example diagonalizing the diagonal blocks in the proof
+of strictness. The additional proofs in
+\href{https://github.com/caresment-ai/LEMA-Eleven-Twelve}{the verification repository}
+cover the comparisons in the companion notes. The operator space
+interpretation uses \cite[Lemma 3.1]{AG}. Lean checks the norm comparison
+from the two classical norm formulas used in that lemma. Those formulas
+are external inputs. Theorem~\ref{transition} is independent of them.
+Question numbers refer to version 3 of the cited preprint.
+
+\paragraph{Provenance.}
+This is a revision of the
+\href{https://doi.org/10.5281/zenodo.25401630}{first edition on Zenodo}.
+LEMA identifies the research project. AI tools assisted with
+exploration, proof development, formalization, testing and writing.
+The manuscript has not undergone independent peer review.
+We make no claim of historical priority.
+
+\ifdefined\withnotes
+\input{notes}
+\fi
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{0.08em}
+\bibitem{AG} C. Arhancet and A. M. Gonz\'alez-P\'erez.
+\emph{Large amplification levels for Schur multipliers and Clifford dimension obstructions}.
+\href{https://hexagonmath.org/2612.00960v3}{Hexagon 2612.00960v3 (2026)}.
+\bibitem{Arh} C. Arhancet.
+\emph{Optimal square size for separating the operator and completely bounded norms of Schur multipliers on $S^4$}.
+\href{https://arxiv.org/abs/2609.29643v1}{arXiv:2609.29643v1 (2026)}.
+\ifdefined\withnotes
+\bibitem{BMT} V. Balestro, H. Martini and R. Teixeira.
+\emph{Geometric constants for quantifying the difference between orthogonality types}.
+\href{https://arxiv.org/abs/1602.01879v1}{arXiv:1602.01879v1 (2016)}.
+\fi
+\ifdefined\withnotes
+\bibitem{BKM} L. Bouthat, A. Khare, J. Mashreghi and F. Morneau-Gu\'erin.
+\emph{The $p$-norm of circulant matrices}.
+\href{https://arxiv.org/abs/2109.09728v1}{arXiv:2109.09728v1 (2021)}.
+\fi
+\bibitem{BLR} M. Bownik, K. Luoto and E. Richmond.
+\emph{A combinatorial characterization of tight fusion frames}.
+\href{https://arxiv.org/abs/1112.3060v1}{arXiv:1112.3060v1 (2011)}.
+\ifdefined\withnotes
+\bibitem{CS} M. Caspers and M. de la Salle.
+\emph{Schur and Fourier multipliers of an amenable group acting on non-commutative $L_p$-spaces}.
+\href{https://arxiv.org/abs/1303.0135v2}{arXiv:1303.0135v2 (2013)}.
+\fi
+\bibitem{CW} M. Caspers and G. Wildschut.
+\emph{On the complete bounds of $L_p$-Schur multipliers}.
+\href{https://arxiv.org/abs/1902.07949v2}{arXiv:1902.07949v2 (2019)}.
+\ifdefined\withnotes
+\bibitem{DPP} K. Dykema, V. I. Paulsen and J. Prakash.
+\emph{Non-closure of the set of quantum correlations via graphs}.
+\href{https://arxiv.org/abs/1709.05032v3}{arXiv:1709.05032v3 (2017)}.
+\fi
+\ifdefined\withnotes
+\bibitem{Hei} O. Hein\"avaara.
+\emph{Tracial joint spectral measures}.
+\href{https://arxiv.org/abs/2310.03227v1}{arXiv:2310.03227v1 (2023)}.
+\fi
+\bibitem{HST} J. Huang, F. Sukochev and A. Tomskova.
+\emph{Schur multipliers with unequal operator and completely bounded norms on $S_p$, $1<p\ne 2<\infty$}.
+\href{https://arxiv.org/abs/2608.20933v3}{arXiv:2608.20933v3 (2026)}.
+\bibitem{HTS} J. Huang, A. Tomskova and F. Sukochev.
+\emph{Boundedness of a Schur multiplier on the Schatten $p$-class, $1<p\ne 2<\infty$, does not imply complete boundedness}.
+\href{https://arxiv.org/abs/2611.22111v2}{arXiv:2611.22111v2 (2026)}.
+\bibitem{KRS} S. A. Kruglyak, V. I. Rabanovich and Yu. S. Samoilenko.
+\emph{On Sums of Projections}.
+\href{https://doi.org/10.4213/faa201}{Funktsional. Anal. i Prilozhen. 36 (2002), no.~3, 20--35}.
+\ifdefined\withnotes
+\bibitem{MR} M. Musat and M. R{\o}rdam.
+\emph{Non-closure of quantum correlation matrices and factorizable channels that require infinite dimensional ancilla}.
+\href{https://arxiv.org/abs/1806.10242v4}{arXiv:1806.10242v4 (2018)}.
+\fi
+\ifdefined\withnotes
+\bibitem{NR} S. Neuwirth and \'E. Ricard.
+\emph{Transfer of Fourier multipliers into Schur multipliers and sumsets in a discrete group}.
+\href{https://arxiv.org/abs/1001.5332}{arXiv:1001.5332v2 (2010)}.
+\fi
+\ifdefined\withnotes
+\bibitem{PR} Banica 2.1 and Codex 6.3 (as credited in the preprint).
+\emph{The Pinzari--Roberts construction and type III factors}.
+\href{https://hexagonmath.org/pdf/2612.02628}{Hexagon 2612.02628 (2026), Theorem 7.3}.
+\fi
+\ifdefined\withnotes
+\bibitem{Sah} K. R. Sahasranand.
+\emph{The $p$-norm of circulant matrices via Fourier analysis}.
+\href{https://arxiv.org/abs/2111.11389v1}{arXiv:2111.11389v1 (2021)}.
+\fi
+\bibitem{Sam} Yu. S. Samo\u{\i}lenko.
+\emph{When is a sum of projections equal to a scalar operator?}
+\href{https://doi.org/10.2991/jnmp.2004.11.s1.12}{J. Nonlinear Math. Phys. 11 (2004), suppl., 92--103}.
+\ifdefined\withnotes
+\bibitem{SS} E. Shargorodsky and T. Sharia.
+\emph{Sharp estimates for conditionally centred moments and for compact operators on $L^p$ spaces}.
+\href{https://arxiv.org/abs/2008.06925v1}{arXiv:2008.06925v1 (2020)}.
+\fi
+\ifdefined\withnotes
+\bibitem{YQ} Y.-G. Yang and C. Qian.
+\emph{Schmidt rank and the attainment of maximal Bell violations}.
+\href{https://arxiv.org/abs/2612.25533v1}{arXiv:2612.25533v1 (2026)}.
+\fi
+\end{thebibliography}
+\end{document}

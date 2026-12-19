@@ -1,8 +1,8 @@
 # The Eleven–Twelve Transition in Schur Multiplier Amplifications
 
-**Carmen Esteban** · [ORCID](https://orcid.org/0009-0009-8062-5492) · LEMA · 19 December 2026
+**Carmen Esteban** · [ORCID](https://orcid.org/0009-0009-8062-5492) · LEMA · Second edition · Preprint
 
-[**Read the paper**](01-eleven-twelve.pdf) · [Follow the proof](guide/PROOF.md) · [Check a concrete example](guide/PROOF.md#the-sixty-dimensional-example) · [Verify the results](guide/VERIFY.md) · [Zenodo](https://doi.org/10.5281/zenodo.25401630)
+[**Read the article**](v2/article.pdf) · [Article with companion notes](v2/complete.pdf) · [Proof guide](v2/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25420073)
 
 ## Can a finite sign pattern require arbitrarily large blocks?
 
@@ -26,11 +26,25 @@ For $p=4$ and $p=4/3$ the answer changes between eleven and twelve blocks.
 
 The distinction is between **maximizing at one level** and **finding a level that is best among all levels**. Compactness gives a maximizer for every fixed $m$. At order twelve every finite list of levels can still be beaten.
 
-## Where to start
+## How to read the proof
 
-1. **For the mathematics**, read the [guided proof](guide/PROOF.md). It starts with the definition of the norm, derives the obstruction to equality, and explains how to check the comparison on a $60\times60$ matrix. You can follow it in the browser without installing anything.
-2. **For the formal argument**, open the [statement of the comparison](review/Statements.lean#L395-L408) alongside the [proof that assembles it](proofs/Compatibility/SchurTransition.lean#L22-L37). The [verification guide](guide/VERIFY.md) translates the notation and links the other conclusions to their proofs.
-3. **For an independent check**, [run one exact example or rebuild the project](guide/VERIFY.md#reproduce-the-calculations). The verification guide explains what each check establishes.
+Start with [the statement and conventions](v2/article.pdf#page=1). The sharp comparison uses **fourth powers of norms**. At order eleven the constant is determined by the unique positive root of $3a^4+60a^2=910$. At order twelve the obstruction is an irrational ratio of spectral multiplicities. The recursive construction approaches that ratio using integer ranks.
+
+| To check | Start here | What the proof must show |
+|---|---|---|
+| The full statement | [Definitions and conclusions](v2/edition2/Article.lean#L12-L63) and [the theorem](v2/edition2/Article.lean#L88-L94) | Both exponents, the quantifiers over block size and the strict finite comparison. |
+| The concrete example | [Work through the 60-dimensional calculation](guide/PROOF.md#the-sixty-dimensional-example) and [inspect its projections](v2/edition2/supplement/Basis.lean) | The support has dimension 54, with complementary ranks 5 and 49. |
+| Equality for vectors | [Note C](v2/complete.pdf) and [the equality proof](v2/edition2/supplement/Vectors.lean) | Up to permutation and a nonzero complex factor, exactly one coordinate differs from the rest. |
+| The role of outside results | [The norm formulas](v2/edition2/supplement/Operator.lean) and [the scope of verification](v2/README.md#where-external-mathematics-enters) | The operator-space interpretation invokes Pisier’s formulas. The finite matrix theorem does not require these hypotheses. |
+
+For a theorem-by-theorem map, see the [second-edition guide](v2/README.md). To reproduce the checks, use a fresh checkout with Python, Git, Lean and Lake 4.30.0 available. From the repository root run
+
+```bash
+python3 -B v2/verify.py --check-only
+python3 -B v2/verify.py
+```
+
+The first command checks file integrity. The second runs the arithmetic tests, rebuilds the proof library and checks the axioms of the listed declarations. The [full instructions](v2/README.md#verify-the-package) explain the dependencies. All second-edition files live under [v2](v2/).
 
 ## What this answers
 
@@ -40,8 +54,8 @@ Twelve is the first order in this family with **this limiting value**. The first
 
 ## Citation and status
 
-Carmen Esteban. *The Eleven–Twelve Transition in Schur Multiplier Amplifications*. Zenodo, 2026. [doi:10.5281/zenodo.25401630](https://doi.org/10.5281/zenodo.25401630).
+Carmen Esteban. *The Eleven–Twelve Transition in Schur Multiplier Amplifications*. Second edition, Zenodo, 2026. [doi:10.5281/zenodo.25420073](https://doi.org/10.5281/zenodo.25420073).
 
-[Preprint](01-eleven-twelve.pdf) · [LaTeX source](papers/eleven-twelve.tex) · [Formal proof library](proofs/Compatibility) · [Exact tests](tests) · [Reference checks](checks.json)
+The [first edition](https://doi.org/10.5281/zenodo.25401630), its [original paper](01-eleven-twelve.pdf) and the [earlier reading guide](guide/PROOF.md) remain available. The original source and verification files outside `v2` refer to that edition.
 
-The preprint has not been peer reviewed. No claim of historical priority is made. AI tools assisted with mathematical exploration, writing, programming and verification. The [CC BY-NC-ND 4.0 licence](https://creativecommons.org/licenses/by-nc-nd/4.0/) applies to the article only. This notice grants no software licence.
+This preprint has not undergone independent peer review. No historical priority is claimed. AI tools assisted with mathematical exploration, writing, programming and verification. The [CC BY-NC-ND 4.0 licence](https://creativecommons.org/licenses/by-nc-nd/4.0/) applies to the article and accompanying mathematical notes only. This notice grants no software licence.

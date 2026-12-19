@@ -1,4 +1,6 @@
-# From the paper to Lean
+# From the first edition to Lean
+
+For the second edition, start with the [new proof guide](../v2/README.md). The commands below reproduce the earlier edition.
 
 [Overview](../README.md) · [Guided proof](PROOF.md) · [Paper](../01-eleven-twelve.pdf) · [Run the checks](#reproduce-the-calculations)
 
@@ -79,6 +81,6 @@ The last command is silent on success. Open `result.json`, `verification.log` an
 
 ## Scope of verification
 
-The finite matrix proofs and the operator-space interpretation have different foundations. The latter uses [Lemma 3.1 of Arhancet and González-Pérez](https://hexagonmath.org/pdf/2612.00960v3#page=6). The alternative scalar embedding argument and the Fourier comparisons are written deductions. See [§10 of the article](../papers/eleven-twelve.tex#L1635-L1774) for differences between the written and formal arguments. Neither a successful build nor these tests establish priority or replace peer review.
+The finite matrix proofs and the operator-space interpretation have different foundations. The latter uses [Lemma 3.1 of Arhancet and González-Pérez](https://hexagonmath.org/pdf/2612.00960v3#page=6). In the first edition the alternative scalar embedding argument and the Fourier comparisons were written deductions. For the new proofs see [the finite representation](../v2/edition2/supplement/Quadrature.lean) and [the transfer theorem](../v2/edition2/supplement/Transfer.lean). See [§10 of the article](../papers/eleven-twelve.tex#L1635-L1774) for differences between the written and formal arguments. Neither a successful build nor these tests establish priority or replace peer review.
 
 [Back to the guided proof](PROOF.md) · [Back to the overview](../README.md)
