@@ -1,0 +1,7 @@
+proofs/.lake/
+__pycache__/
+papers/*.aux
+papers/*.log
+papers/*.out
+papers/*.pdf
+papers/*.toc
